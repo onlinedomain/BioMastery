@@ -161,6 +161,20 @@
     if (!silent) toast('✅ Carte ajoutée à ton paquet');
     return c;
   }
+  // Les notions des chapitres et des fiches sont parfois réécrites (explications plus détaillées) :
+  // on met à jour le texte des cartes déjà ajoutées, sans toucher à leur planning de révision,
+  // sauf si la carte a été modifiée à la main (perso).
+  (function synchroniserNotions() {
+    const txt = {};
+    CHAPITRES.forEach((c) => (c.cartes || []).forEach((n, i) => { txt[c.id + '-k' + i] = n; }));
+    MOLECULES.forEach((m) => (m.cartes || []).forEach((n, i) => { txt['mol-' + m.id + '-k' + i] = n; }));
+    let modif = 0;
+    Object.values(S.cards).forEach((c) => {
+      const n = c.sourceId && txt[c.sourceId];
+      if (n && !c.perso && (c.q !== n.q || c.r !== n.r)) { c.q = n.q; c.r = n.r; modif++; }
+    });
+    if (modif) save();
+  })();
   const hasCard = (sourceId) => Object.values(S.cards).some((c) => c.sourceId === sourceId);
 
   /* ======================= Stats pour le service worker (notifications) ======================= */
@@ -178,6 +192,48 @@
     b.hidden = n === 0; b.textContent = n > 99 ? '99+' : n;
     if ('setAppBadge' in navigator) { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); }
   }
+
+  /* ======================= Icônes (dessinées en SVG par le code) ======================= */
+  const ICONES = (() => {
+    const R = (n) => Math.round(n * 100) / 100;
+    const ouvre = (extra = '') => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>`;
+    // Roue dentée : 8 dents calculées autour d'un cercle
+    function engrenage() {
+      const n = 8, rExt = 10, rInt = 7.4, pts = [];
+      for (let i = 0; i < n; i++) {
+        const a0 = (i / n) * 2 * Math.PI, d = Math.PI / n;
+        [[a0 - d * 0.5, rInt], [a0 - d * 0.3, rExt], [a0 + d * 0.3, rExt], [a0 + d * 0.5, rInt]]
+          .forEach(([a, r]) => pts.push(R(12 + r * Math.cos(a)) + ',' + R(12 + r * Math.sin(a))));
+      }
+      return ouvre() + `<polygon class="f" points="${pts.join(' ')}"/><circle cx="12" cy="12" r="3.1"/></svg>`;
+    }
+    // Molécule : 4 atomes et leurs liaisons, les traits s'arrêtent au bord des atomes
+    function molecule() {
+      const at = [[5.8, 6.8, 2.4], [17.6, 5.4, 2.4], [11.6, 14.8, 3.1], [18.6, 19.2, 2.4]];
+      const liens = [[0, 2], [1, 2], [2, 3]];
+      let s = ouvre();
+      liens.forEach(([a, b]) => {
+        const [x1, y1, r1] = at[a], [x2, y2, r2] = at[b], L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+        s += `<line x1="${R(x1 + ux * r1)}" y1="${R(y1 + uy * r1)}" x2="${R(x2 - ux * r2)}" y2="${R(y2 - uy * r2)}"/>`;
+      });
+      at.forEach(([x, y, r]) => { s += `<circle class="f" cx="${x}" cy="${y}" r="${r}"/>`; });
+      return s + '</svg>';
+    }
+    return {
+      cours: ouvre() + '<path class="f" d="M12 6.5C9.5 4.8 6.3 4.5 3 5.6v13c3.3-1.1 6.5-.8 9 .9 2.5-1.7 5.7-2 9-.9v-13c-3.3-1.1-6.5-.8-9 .9z"/><path d="M12 6.5v13"/></svg>',
+      molecules: molecule(),
+      revision: ouvre() + '<rect x="7.5" y="2.5" width="13" height="15" rx="2.2" opacity=".55"/><rect class="f" x="3.5" y="6.5" width="13" height="15" rx="2.2"/><path d="M7 14.3l2.2 2.2 4-4.4"/></svg>',
+      reglages: engrenage(),
+      retour: ouvre() + '<path d="M15 5l-7 7 7 7"/></svg>',
+      ajout: ouvre(' stroke-width="2.2"') + '<path d="M12 5v14M5 12h14"/></svg>'
+    };
+  })();
+  function poserIcones() {
+    $$('.tabbar a').forEach((a) => { const sp = a.querySelector('.ti'); if (sp && ICONES[a.dataset.tab]) sp.innerHTML = ICONES[a.dataset.tab]; });
+    $('#btn-back').innerHTML = ICONES.retour;
+    $('#btn-add-card').innerHTML = ICONES.ajout;
+  }
+  poserIcones();
 
   /* ======================= Routage ======================= */
   const app = $('#app');
@@ -674,7 +730,7 @@
       const q = $('#ce-q').value.trim(), r = $('#ce-r').value.trim();
       if (!q || !r) { toast('Il faut une question et une réponse'); return; }
       const data = { q, r, type: $('#ce-t').value, source: $('#ce-s').value.trim() };
-      if (editing) { Object.assign(S.cards[c.id], data); save(); toast('Carte enregistrée'); }
+      if (editing) { Object.assign(S.cards[c.id], data, { perso: true }); save(); toast('Carte enregistrée'); }
       else addCard(Object.assign(data, c.sourceId ? { sourceId: c.sourceId } : {}));
       close(); if (onDone) onDone();
     };

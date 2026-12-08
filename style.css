@@ -86,9 +86,12 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; outline: none;
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-decoration: none; color: var(--muted); font-size: .72rem; font-weight: 600; gap: 2px;
 }
-.tabbar a .ti { font-size: 1.35rem; line-height: 1; filter: grayscale(.6); opacity: .8; }
+.tabbar a .ti { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 15px; transition: background .2s; }
+.tabbar a .ti svg { display: block; }
 .tabbar a.active { color: var(--primary); }
-.tabbar a.active .ti { filter: none; opacity: 1; }
+.tabbar a.active .ti { background: var(--primary-soft); }
+.tabbar a.active .ti .f { fill: currentColor; fill-opacity: .22; }
+.icon-btn svg { display: block; }
 .badge {
   position: absolute; top: 6px; left: calc(50% + 6px);
   background: var(--danger); color: #fff; font-size: .68rem; font-weight: 700;
@@ -315,3 +318,7 @@ code.copy { display: block; white-space: pre-wrap; word-break: break-all; backgr
 .fig-big { background: #fff; border-radius: 12px; padding: 6px; overflow: auto; touch-action: pinch-zoom; }
 .fig-big svg { min-width: 100%; }
 @media (orientation: landscape) and (max-height: 600px) { .fig-big svg { max-height: 78vh; } }
+
+/* Encadré « Pourquoi ? » : le mécanisme derrière une affirmation */
+.box.pourquoi { background: var(--why-soft, #f1ecfe); border-color: var(--why, #7c3aed); }
+@media (prefers-color-scheme: dark) { .box.pourquoi { --why-soft: #261d3d; --why: #a78bfa; } }
