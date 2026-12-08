@@ -26,6 +26,8 @@ window.CHAPITRES.push(
 <h4>L'hypoderme : l'isolant</h4>
 <p>Du tissu graisseux qui isole du froid, amortit les chocs et stocke de l'énergie.</p>
 
+<figure data-schema="peau-couches"></figure>
+
 <h3>2. La barrière : le modèle « briques et mortier »</h3>
 <p>La couche cornée fonctionne comme un mur :</p>
 <ul>
@@ -40,6 +42,8 @@ window.CHAPITRES.push(
 <li><strong>Mains qui gercent en hiver</strong> : l'air froid et sec, le chauffage, et les lavages fréquents (gel hydroalcoolique) affaiblissent la barrière.</li>
 <li><strong>Eczéma atopique</strong> : chez beaucoup de patients, une mutation du gène de la <em>filaggrine</em> (une protéine qui sert à fabriquer le NMF) rend la barrière plus perméable. Les allergènes entrent plus facilement, ce qui favorise l'inflammation.</li>
 </ul></div>
+
+<figure data-schema="briques-mortier"></figure>
 
 <h3>3. Qu'est-ce qui traverse la peau ?</h3>
 <p>La barrière est efficace, mais pas absolue. Pour passer, une molécule doit en général être :</p>
@@ -60,6 +64,8 @@ window.CHAPITRES.push(
   <li><strong>UVA</strong> : moins énergétiques mais 20 fois plus nombreux, ils pénètrent jusqu'au derme et traversent les vitres et les nuages. Ils créent des <strong>radicaux libres</strong> qui abîment l'ADN, le collagène et l'élastine. Ils sont la principale cause du <strong>vieillissement cutané</strong> (le photovieillissement, chapitre 23) et contribuent aussi aux cancers. Les cabines de bronzage émettent surtout des UVA, et sont classées cancérogènes certains par l'OMS.</li>
 </ul>
 <p>Rôle positif des UVB : ils permettent la fabrication de la <strong>vitamine D</strong> dans la peau, à partir d'un dérivé du cholestérol. Quelques minutes d'exposition des bras et du visage suffisent en général en été.</p>
+<figure data-schema="uv-penetration"></figure>
+
 `,
   cartes: [
     { q: "Les 3 couches de la peau et leur rôle ?", r: "Épiderme (bouclier, kératinocytes), derme (soutien : collagène, élastine, acide hyaluronique, vaisseaux), hypoderme (graisse : isolant, amortisseur, réserve)." },
@@ -110,6 +116,9 @@ window.CHAPITRES.push(
 <p>Exemples : le savon traditionnel (des sels d'acides gras, fabriqués à partir de graisse et de soude), le <a data-mol="sls">SLS / SLES</a> (gels douche, shampoings), et des tensioactifs plus doux (bétaïnes, glucosides). L'eau micellaire est une solution de tensioactifs doux déjà en micelles.</p>
 <p>Le problème : un tensioactif ne fait pas la différence entre le gras « sale » et les lipides de ta barrière cutanée. Un nettoyant trop détergent ou trop basique dessèche la peau (chapitre 21).</p>
 
+<figure data-schema="tensioactif"></figure>
+<figure data-schema="micelle"></figure>
+
 <h3>2. Hydrater : trois stratégies complémentaires</h3>
 <p>Une crème hydratante « n'apporte » pas vraiment de l'eau à la peau. Elle aide la peau à <strong>garder</strong> son eau. Trois familles d'ingrédients :</p>
 <ul>
@@ -118,6 +127,8 @@ window.CHAPITRES.push(
   <li><strong>Occlusifs</strong> : ils forment un film hydrophobe à la surface qui <strong>empêche l'eau de s'évaporer</strong>. Vaseline (la plus efficace : elle réduit la perte d'eau de plus de 98 %), cires, diméthicone (silicone).</li>
 </ul>
 <p>Une crème est une <strong>émulsion</strong> : de l'eau et de l'huile mélangées grâce à un émulsifiant (une molécule amphiphile, comme dans la mayonnaise). Les crèmes « barrière » qui associent céramides, cholestérol et acides gras dans les bonnes proportions imitent le mortier naturel.</p>
+
+<figure data-schema="hydratants"></figure>
 
 <h3>3. Exfolier : les acides</h3>
 <ul>
@@ -198,15 +209,21 @@ Le reste est souvent du confort… ou du marketing.</div>
 <p>Une enzyme, la <strong>télomérase</strong>, peut rallonger les télomères. Elle est active dans les cellules souches et reproductrices… et dans environ 90 % des <strong>cancers</strong>, ce qui leur permet de se diviser indéfiniment. C'est pour cela qu'on ne peut pas simplement « activer la télomérase » pour rajeunir : la limitation des divisions est aussi une protection contre le cancer.</p>
 <p>Le stress chronique, le tabac, l'obésité et la sédentarité sont associés à des télomères plus courts ; l'activité physique à des télomères plus longs.</p>
 
+<figure data-schema="telomeres"></figure>
+
 <h3>3. Le stress oxydatif et les radicaux libres</h3>
 <p>Un <strong>radical libre</strong> est une molécule qui possède un électron « célibataire » (non apparié). Très instable, elle arrache un électron à une molécule voisine, qui devient à son tour instable : une réaction en chaîne qui abîme les lipides des membranes, les protéines et l'ADN.</p>
 <p>D'où viennent-ils ? Surtout des <strong>mitochondries</strong> elles-mêmes : une petite fraction des électrons de la chaîne respiratoire (chapitre 8) « fuit » et forme des radicaux à partir de l'oxygène. S'y ajoutent les UV, la pollution, le tabac, l'alcool.</p>
 <p>La cellule se défend avec des <strong>enzymes antioxydantes</strong> (superoxyde dismutase, catalase, glutathion peroxydase) et des antioxydants alimentaires (vitamines C et E, polyphénols des fruits, légumes, thé, café, chocolat noir).</p>
 <div class="box attention"><span class="box-title">💡 Le paradoxe des antioxydants</span>On a longtemps pensé que prendre des antioxydants en gélules ralentirait le vieillissement. Les grands essais cliniques ont été décevants : aucun bénéfice, et parfois un effet négatif (par exemple, le bêta-carotène à forte dose a augmenté le risque de cancer du poumon chez les fumeurs). Explication : à petite dose, les radicaux libres sont aussi des <strong>signaux</strong> utiles (par exemple pour déclencher les adaptations au sport). Les bloquer massivement peut empêcher ces adaptations. Mieux vaut les antioxydants des aliments entiers que les compléments à forte dose.</div>
 
+<figure data-schema="radical-libre"></figure>
+
 <h3>4. La glycation : le sucre qui « caramélise » les protéines</h3>
 <p>Le glucose peut se coller spontanément, sans enzyme, sur les protéines. Avec le temps, ces liaisons évoluent en <strong>produits de glycation avancée</strong> (AGE, en anglais : « Advanced Glycation End-products »). C'est la même chimie que la croûte dorée du pain ou d'une viande grillée (la <strong>réaction de Maillard</strong>), mais très lente, à 37 °C.</p>
 <p>Les AGE créent des <strong>ponts</strong> entre les fibres de <strong>collagène</strong>, qui deviennent rigides et cassantes, et ne peuvent plus être renouvelées correctement. Conséquences : peau moins élastique, artères plus rigides, cristallin de l'œil qui jaunit et durcit. Le phénomène est accéléré quand la glycémie est souvent élevée (c'est l'une des raisons des complications du diabète). L'hémoglobine glyquée (HbA1c), qui sert à suivre le diabète, mesure justement la part d'hémoglobine « sucrée » sur les 3 derniers mois.</p>
+
+<figure data-schema="glycation"></figure>
 
 <h3>5. Les protéines qui se replient mal</h3>
 <p>Les systèmes de « contrôle qualité » des protéines (protéines chaperonnes, recyclage par les lysosomes et l'autophagie, chapitre 5) deviennent moins efficaces avec l'âge. Les protéines mal repliées ou abîmées s'accumulent et forment des agrégats (chapitre 4). C'est particulièrement grave dans les neurones, qui ne se renouvellent pas : maladies d'Alzheimer et de Parkinson.</p>

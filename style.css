@@ -303,3 +303,15 @@ textarea:focus, input:focus, select:focus { outline: 2px solid var(--primary); o
 code.copy { display: block; white-space: pre-wrap; word-break: break-all; background: var(--surface-2); padding: 10px; border-radius: 8px; font-size: .75rem; max-height: 160px; overflow: auto; }
 .steps { padding-left: 20px; }
 .steps li { margin-bottom: 8px; }
+
+/* Schémas */
+.fig { margin: 16px 0 18px; cursor: zoom-in; }
+.fig-img { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow: hidden; }
+.fig-img svg, .fig-big svg { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: .84rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.fig figcaption b { color: var(--text); }
+.fig-zoom { display: block; font-size: .72rem; opacity: .7; margin-top: 2px; }
+.fig-modal .modal { max-width: 980px; }
+.fig-big { background: #fff; border-radius: 12px; padding: 6px; overflow: auto; touch-action: pinch-zoom; }
+.fig-big svg { min-width: 100%; }
+@media (orientation: landscape) and (max-height: 600px) { .fig-big svg { max-height: 78vh; } }

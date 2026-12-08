@@ -4,6 +4,7 @@ Application web installable (PWA) pour apprendre la biologie de l'atome au corps
 
 - **23 chapitres** en 6 parties, écrits pour des débutants, avec des exemples concrets ;
 - **26 fiches** Médicaments & molécules du quotidien (mécanisme, produits, effets secondaires expliqués) ;
+- **96 schémas illustrés** (formules de molécules, mécanismes, organes), agrandissables d'un toucher ;
 - des **exercices de réflexion** à réponse libre (réponses enregistrées, indices, éléments de réponse, auto-évaluation) ;
 - des **cartes de révision espacée** (type Anki) : notions clés à ajouter en un clic, cartes personnelles, sessions quotidiennes ;
 - un **rappel tous les jours à 20h** par notification ;
@@ -85,6 +86,13 @@ Chaque chapitre est un objet dans `data/partieX.js` :
 ```
 
 Encadrés disponibles dans le contenu : `<div class="box vie">`, `box analogie`, `box retenir`, `box attention`, et `<div class="schema">` pour les schémas en texte. Lien vers une fiche molécule : `<a data-mol="cafeine">caféine</a>`.
+
+### Les schémas
+
+Pour placer un schéma dans un chapitre : `<figure data-schema="nom-du-schema"></figure>`. Une fiche molécule affiche automatiquement le schéma `mol-<id>` s'il existe.
+
+- `data/schemas-1.js`, `schemas-2.js`, `schemas-3.js` : schémas dessinés à la main en SVG (outils de dessin dans `schemas-1.js`, `window.SVGK`).
+- `data/schemas-molecules.js` : formules chimiques exactes, **générées** par `scripts/generer-formules.py` avec RDKit (`pip install rdkit`, puis `python3 scripts/generer-formules.py`). Ne pas modifier ce fichier à la main.
 
 ## 5. Tes données
 

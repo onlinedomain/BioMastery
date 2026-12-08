@@ -11,6 +11,8 @@ window.CHAPITRES.push(
 <p>Digérer, c'est démonter les grosses molécules des aliments (chapitre 3) en briques assez petites pour traverser la paroi de l'intestin et rejoindre le sang. C'est une gigantesque opération d'<strong>hydrolyse</strong>, menée par des enzymes, tout au long d'un tube d'environ <strong>8 mètres</strong>.</p>
 <p>Suivons une assiette de pâtes à la bolognaise, avec un peu de parmesan et d'huile d'olive.</p>
 
+<figure data-schema="tube-digestif"></figure>
+
 <h3>1. La bouche : le début du découpage</h3>
 <ul>
   <li><strong>Mécanique</strong> : les dents broient, ce qui augmente énormément la surface de contact pour les enzymes.</li>
@@ -44,12 +46,16 @@ window.CHAPITRES.push(
 <tr><td>Tomate</td><td>Fibres, vitamines, minéraux</td><td>Vitamines, minéraux (les fibres continuent)</td></tr>
 </table>
 
+<figure data-schema="bile-emulsion"></figure>
+
 <h3>4. L'absorption : une surface gigantesque</h3>
 <p>La paroi de l'intestin grêle est plissée, couverte de millions de petits doigts (les <strong>villosités</strong>), eux-mêmes couverts de micro-poils (les <strong>microvillosités</strong>). Surface totale : environ 30 m², la taille d'un studio.</p>
 <ul>
   <li>Le <strong>glucose</strong> et les <strong>acides aminés</strong> entrent dans les cellules de l'intestin par des transporteurs, souvent couplés au sodium (cotransport, chapitre 6), puis passent dans le sang. Ils vont d'abord au <strong>foie</strong> par la veine porte : le foie trie, stocke et détoxifie avant que le reste du corps ne soit servi.</li>
   <li>Les <strong>graisses</strong> sont réassemblées dans les cellules intestinales et emballées dans de grosses particules (les chylomicrons) qui passent par la <strong>lymphe</strong> avant de rejoindre le sang.</li>
 </ul>
+
+<figure data-schema="villosites"></figure>
 
 <h3>5. Le côlon : l'eau et le microbiote</h3>
 <p>Ce qui n'a pas été absorbé (surtout les <strong>fibres</strong>) arrive dans le gros intestin. Il récupère l'eau et les sels, et héberge des milliers de milliards de bactéries qui fermentent les fibres (chapitre 19). Le transit complet dure en général 1 à 3 jours.</p>
@@ -120,6 +126,8 @@ window.CHAPITRES.push(
 <div class="box attention"><span class="box-title">☠️ Le monoxyde de carbone (CO)</span>Le CO, gaz sans odeur ni couleur produit par une combustion incomplète (chaudière mal réglée, brasero, poêle), se fixe sur le fer de l'hème environ <strong>200 à 250 fois plus fort</strong> que l'O₂. Il occupe les places et empêche aussi l'hémoglobine de relâcher l'oxygène qui lui reste. Maux de tête, nausées, somnolence… et mort. Traitement : oxygène pur, parfois en caisson hyperbare, pour déloger le CO. Les détecteurs de CO sauvent des vies.</div>
 <p>Et le CO₂ ? Environ 70 % voyage dissous sous forme de <strong>bicarbonate</strong> (le fameux tampon du chapitre 2), une partie est accrochée à l'hémoglobine, et une petite partie est simplement dissoute.</p>
 
+<figure data-schema="hemoglobine"></figure>
+
 <h3>3. Le cœur : une double pompe</h3>
 <p>Le cœur est un muscle de la taille d'un poing qui bat environ 100 000 fois par jour, soit environ 3 milliards de fois dans une vie. Il comporte deux pompes côte à côte :</p>
 <ul>
@@ -128,6 +136,8 @@ window.CHAPITRES.push(
 </ul>
 <p>Des <strong>valves</strong> empêchent le sang de refluer : leur fermeture produit les bruits du cœur (« poum-tac »).</p>
 <p>Le cœur bat tout seul : un groupe de cellules spécialisées, le <strong>nœud sinusal</strong> (le pacemaker naturel), produit spontanément des potentiels d'action, environ 60 à 80 par minute au repos. Le signal se propage ensuite dans tout le muscle. Ce sont les mêmes ions qu'aux neurones (Na⁺, K⁺, Ca²⁺) : l'électrocardiogramme enregistre ces vagues électriques. Le système nerveux (et l'adrénaline) ne fait que régler le rythme.</p>
+
+<figure data-schema="coeur-circulation"></figure>
 
 <h3>4. Les échanges dans les capillaires</h3>
 <p>Les artères se divisent en vaisseaux de plus en plus fins, jusqu'aux <strong>capillaires</strong>, à peine plus larges qu'un globule rouge (qui doit s'y plier pour passer). Leur paroi n'a qu'une seule couche de cellules : l'O₂ et les nutriments diffusent vers les tissus, le CO₂ et les déchets vers le sang. Mis bout à bout, tes vaisseaux sanguins mesureraient environ <strong>100 000 km</strong>, deux fois et demie le tour de la Terre.</p>
@@ -141,6 +151,8 @@ window.CHAPITRES.push(
 </ol>
 <p>Plusieurs facteurs de coagulation ont besoin de la <strong>vitamine K</strong> pour être actifs (certains anticoagulants, comme la warfarine, bloquent ce recyclage). Dans l'<strong>hémophilie</strong>, un facteur manque (gène sur le chromosome X, chapitre 11).</p>
 <p>Le problème inverse est tout aussi dangereux : un caillot qui se forme <strong>à l'intérieur</strong> d'un vaisseau (thrombose) peut boucher une artère du cœur (infarctus), du cerveau (AVC) ou des poumons (embolie pulmonaire).</p>
+
+<figure data-schema="coagulation"></figure>
 
 <h3>6. L'athérosclérose : comment les artères se bouchent</h3>
 <p>Le cholestérol voyage dans le sang dans des particules : les <strong>LDL</strong> (le « mauvais » cholestérol, qui l'apportent aux tissus) et les <strong>HDL</strong> (le « bon », qui en ramènent l'excès au foie). Quand il y a trop de LDL, elles s'infiltrent dans la paroi des artères, s'y oxydent et attirent des cellules immunitaires, qui se gorgent de cholestérol. Une <strong>plaque</strong> se forme et grossit pendant des années. Si elle se fissure, des plaquettes s'y collent et un caillot se forme brutalement : c'est le mécanisme de la plupart des infarctus. Le tabac, l'hypertension, le diabète et la sédentarité accélèrent ce processus. Les <a data-mol="statines">statines</a> réduisent la production de cholestérol par le foie.</p>
@@ -228,10 +240,14 @@ window.CHAPITRES.push(
   <li><strong>marquent</strong> les microbes pour les macrophages et le complément.</li>
 </ul>
 
+<figure data-schema="anticorps"></figure>
+
 <h3>4. La mémoire immunitaire et les vaccins</h3>
 <p>Après l'infection, la plupart des lymphocytes meurent, mais certains deviennent des <strong>cellules mémoire</strong>, qui peuvent vivre des années, voire toute la vie. À la rencontre suivante avec le même microbe, la réponse est <strong>beaucoup plus rapide et plus forte</strong> : le microbe est souvent éliminé avant même que tu ne te sentes malade. C'est pour ça qu'on n'attrape la varicelle qu'une fois.</p>
 <p>Un <strong>vaccin</strong> présente au système immunitaire un antigène inoffensif (microbe tué ou affaibli, protéine isolée, ou ARNm qui la fait produire, chapitre 12) pour créer cette mémoire <strong>sans subir la maladie</strong>. Les <strong>rappels</strong> renforcent et prolongent la mémoire, exactement comme la répétition espacée renforce tes souvenirs !</p>
 <p>Pourquoi faut-il un nouveau vaccin contre la grippe chaque année ? Parce que le virus mute rapidement : ses antigènes de surface changent, et les anticorps de l'an dernier reconnaissent moins bien la nouvelle forme.</p>
+
+<figure data-schema="reponse-primaire-secondaire"></figure>
 
 <h3>5. Quand le système se trompe : les allergies</h3>
 <p>Une allergie est une réaction excessive contre une substance inoffensive (pollen, acariens, arachide). Le système fabrique un type d'anticorps particulier (les IgE), qui se fixent sur des cellules appelées <strong>mastocytes</strong>. Au contact suivant, l'allergène relie ces anticorps et fait « exploser » les mastocytes, qui libèrent massivement de l'<strong>histamine</strong> : éternuements, nez qui coule, yeux qui grattent, urticaire. Les <a data-mol="cetirizine">antihistaminiques</a> bloquent les récepteurs de l'histamine. Dans le choc <strong>anaphylactique</strong>, la libération est généralisée (chute de tension, gonflement de la gorge) : l'adrénaline (stylo auto-injecteur) est le traitement d'urgence.</p>
@@ -290,6 +306,8 @@ window.CHAPITRES.push(
 <p>Un microbiote riche occupe la place et les ressources, et produit des substances antimicrobiennes : c'est la <strong>résistance à la colonisation</strong>. Les bactéries dangereuses ont du mal à s'installer.</p>
 <h4>Éduquer le système immunitaire</h4>
 <p>Environ 70 % des cellules immunitaires se trouvent autour de l'intestin. Le microbiote leur apprend à faire la différence entre ce qui est dangereux et ce qui ne l'est pas. Un manque d'exposition aux microbes dans l'enfance pourrait favoriser les allergies et maladies auto-immunes (c'est l'« hypothèse hygiéniste », ou plutôt « des vieux amis » : ce n'est pas la saleté qui protège, mais la diversité microbienne).</p>
+
+<figure data-schema="fermentation-fibres"></figure>
 
 <h3>3. L'axe intestin-cerveau</h3>
 <p>L'intestin contient environ 500 millions de neurones (on l'appelle parfois le « deuxième cerveau ») et produit environ 90 % de la <strong>sérotonine</strong> du corps (qui sert surtout à la motricité intestinale : elle ne passe pas dans le cerveau). L'intestin et le cerveau communiquent dans les deux sens, notamment par le <strong>nerf vague</strong>, par les hormones et par les molécules produites par les bactéries.</p>
@@ -381,6 +399,8 @@ window.CHAPITRES.push(
 Œstrogènes  bas     ↗↗↗ pic       ↘  ↗ modéré  ↘
 LH          bas     bas           ⚡ PIC        bas
 Progestér.  bas     bas           bas  ↗↗↗     ↘ (chute → règles)</div>
+
+<figure data-schema="cycle-hormones"></figure>
 
 <h3>6. La contraception hormonale : comment ça marche ?</h3>
 <p>La pilule « combinée » contient des dérivés d'œstrogène et de progestérone. En maintenant ces hormones à un niveau stable, elle exploite le <strong>rétrocontrôle négatif</strong> : l'hypothalamus et l'hypophyse « croient » qu'un corps jaune est actif, et ne lancent ni pic de FSH ni pic de LH. <strong>Pas d'ovulation</strong>. En plus, le progestatif épaissit la glaire et amincit l'endomètre. Les saignements pendant la semaine d'arrêt ne sont pas de « vraies » règles : ils sont dus à la chute des hormones de synthèse.</p>

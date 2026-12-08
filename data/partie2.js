@@ -44,6 +44,8 @@ window.CHAPITRES.push(
 <h4>🕸️ Le cytosquelette</h4>
 <p>Un réseau de filaments protéiques qui donne sa forme à la cellule, lui permet de bouger, et sert de « rails » sur lesquels des protéines moteurs transportent les vésicules. Lors de la division, il sépare les chromosomes.</p>
 
+<figure data-schema="cellule"></figure>
+
 <h3>3. Et les cellules végétales ?</h3>
 <p>Elles ont en plus : une <strong>paroi</strong> rigide de cellulose (le croquant de la salade), des <strong>chloroplastes</strong> (photosynthèse, eux aussi d'anciennes bactéries) et une grande <strong>vacuole</strong> remplie d'eau qui maintient la plante gonflée et droite.</p>
 
@@ -112,6 +114,8 @@ window.CHAPITRES.push(
   <li>❌ Bloqués : les ions (Na⁺, K⁺, Cl⁻, Ca²⁺), le glucose, les acides aminés, les grosses molécules. Il leur faut une « porte » protéique.</li>
 </ul>
 
+<figure data-schema="membrane-transports"></figure>
+
 <h3>3. La diffusion : du plus concentré vers le moins concentré</h3>
 <p>Les molécules bougent en permanence au hasard (agitation thermique). Résultat statistique : elles se répartissent de la zone la plus concentrée vers la moins concentrée, jusqu'à l'équilibre. C'est la <strong>diffusion</strong>. Elle ne coûte aucune énergie.</p>
 <p>Exemple : dans tes poumons, l'O₂ est plus concentré dans l'air des alvéoles que dans le sang, donc il diffuse vers le sang. Le CO₂ fait l'inverse.</p>
@@ -131,6 +135,8 @@ window.CHAPITRES.push(
 <li><strong>Les confitures et salaisons</strong> se conservent car le sucre ou le sel aspire l'eau des bactéries, qui se déshydratent.</li>
 <li><strong>Boire de l'eau de mer</strong> déshydrate : elle est plus salée que ton sang, donc tes reins doivent utiliser encore plus d'eau pour éliminer ce sel.</li>
 </ul></div>
+
+<figure data-schema="osmose"></figure>
 
 <h3>5. Le transport actif : remonter la pente</h3>
 <p>Parfois la cellule doit faire entrer ou sortir des molécules <strong>contre</strong> leur gradient de concentration, comme pomper l'eau d'une cave vers le haut. Ça coûte de l'énergie, généralement sous forme d'<strong>ATP</strong>.</p>
@@ -186,6 +192,8 @@ window.CHAPITRES.push(
 <p>Même une réaction qui libère de l'énergie a besoin d'un petit « coup de pouce » pour démarrer : c'est l'<strong>énergie d'activation</strong>. Comme une boule en haut d'une colline, qu'il faut d'abord pousser par-dessus une petite bosse avant qu'elle puisse dévaler.</p>
 <p>Le bois peut brûler, mais il faut une allumette. Dans une cellule, on ne peut pas utiliser la chaleur (on cuirait les protéines). Les enzymes, elles, <strong>abaissent la bosse</strong>.</p>
 
+<figure data-schema="energie-activation"></figure>
+
 <h3>2. Comment fait une enzyme ?</h3>
 <p>Une enzyme possède un <strong>site actif</strong> : une poche dont la forme et les charges correspondent à une molécule précise, son <strong>substrat</strong> (modèle clé-serrure du chapitre 4).</p>
 <div class="schema">Enzyme + Substrat  →  [Complexe enzyme-substrat]  →  Enzyme + Produit(s)
@@ -200,6 +208,8 @@ window.CHAPITRES.push(
 </ul>
 <p>Une seule enzyme peut traiter des milliers de molécules par seconde. La catalase (chapitre 5) en traite plusieurs millions !</p>
 <p>Les enzymes ont souvent un nom en <strong>-ase</strong> qui indique ce qu'elles font : lact<strong>ase</strong> (coupe le lactose), lip<strong>ase</strong> (coupe les lipides), prot<strong>éase</strong> (coupe les protéines), ADN polymér<strong>ase</strong> (assemble l'ADN).</p>
+
+<figure data-schema="cycle-enzyme"></figure>
 
 <h3>3. Les conditions idéales</h3>
 <p>Une enzyme est une protéine, donc sensible à tout ce qui change sa forme.</p>
@@ -224,6 +234,9 @@ window.CHAPITRES.push(
 <li>Certains <strong>pesticides</strong> et <strong>gaz de combat</strong> bloquent irréversiblement l'acétylcholinestérase, une enzyme qui « éteint » les signaux nerveux vers les muscles.</li>
 <li>La <a data-mol="penicilline">pénicilline</a> bloque irréversiblement les enzymes qui construisent la paroi des bactéries.</li>
 </ul></div>
+
+<figure data-schema="inhibitions"></figure>
+<figure data-schema="ethanol-foie"></figure>
 
 <h3>5. La régulation : un réseau de vannes</h3>
 <p>La cellule contrôle ses enzymes en permanence. Un mécanisme élégant est le <strong>rétrocontrôle</strong> : le produit final d'une chaîne de réactions vient inhiber la première enzyme de la chaîne. Quand il y en a assez, la production s'arrête d'elle-même, comme un thermostat. On peut aussi activer ou désactiver une enzyme en lui accrochant un groupe phosphate (<strong>phosphorylation</strong>), ce qui change sa forme.</p>
@@ -278,6 +291,8 @@ window.CHAPITRES.push(
 <p>Ensuite, l'ADP est « rechargé » en ATP grâce à l'énergie des aliments. Comme une batterie rechargeable.</p>
 <p>Le chiffre qui donne le vertige : tu n'as qu'environ 250 g d'ATP dans le corps à un instant donné, mais tu en recycles environ <strong>ton propre poids chaque jour</strong>. Chaque molécule est rechargée des centaines de fois par jour.</p>
 
+<figure data-schema="atp"></figure>
+
 <h3>2. D'où vient l'énergie ? Une histoire d'électrons</h3>
 <p>Les aliments (glucose, graisses) contiennent des électrons « riches en énergie » dans leurs liaisons C–H. L'oxygène, très électronégatif, les attire énormément. Faire passer ces électrons du glucose à l'oxygène libère de l'énergie.</p>
 <p>Si on le fait d'un coup, c'est une combustion : une flamme (c'est ce qui se passe quand tu brûles du sucre). La cellule, elle, fait descendre les électrons <strong>marche par marche</strong>, pour récupérer l'énergie en petites quantités utilisables.</p>
@@ -294,6 +309,9 @@ window.CHAPITRES.push(
 <p>Les H⁺ accumulés veulent revenir : ils ne peuvent passer que par une protéine extraordinaire, l'<strong>ATP synthase</strong>, un véritable <strong>moteur rotatif</strong> moléculaire. Le flux de H⁺ la fait tourner (jusqu'à plus de 100 tours par seconde), et chaque rotation fabrique de l'ATP.</p>
 <div class="box analogie"><span class="box-title">🔭 Le barrage hydroélectrique</span>Les électrons pompent de l'eau (H⁺) derrière un barrage (la membrane). L'eau, en redescendant, fait tourner une turbine (l'ATP synthase), qui produit l'électricité (ATP). L'oxygène est le « déversoir » final qui permet au courant d'électrons de continuer à couler.</div>
 <div class="box attention"><span class="box-title">☠️ Pourquoi le cyanure tue en quelques minutes</span>Le cyanure bloque la dernière protéine de la chaîne, celle qui donne les électrons à l'oxygène. La chaîne se bouche, l'ATP s'effondre, même si le sang est plein d'oxygène. Le monoxyde de carbone (CO), lui, empêche l'hémoglobine de transporter l'oxygène, et peut aussi gêner cette même étape.</div>
+
+<figure data-schema="respiration-vue"></figure>
+<figure data-schema="chaine-atp-synthase"></figure>
 
 <h3>4. Sans oxygène : la fermentation</h3>
 <p>Quand l'oxygène manque, la chaîne respiratoire s'arrête. La cellule doit se contenter de la glycolyse (2 ATP par glucose au lieu d'environ 30). Problème : la glycolyse a besoin de navettes vides (NAD⁺) pour continuer. La <strong>fermentation</strong> sert à « vider » les navettes en déposant leurs électrons sur le pyruvate.</p>

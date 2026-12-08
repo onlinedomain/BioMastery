@@ -350,6 +350,36 @@
     });
   }
 
+  /* ---------- Schémas (figures SVG) ---------- */
+  const SCHEMAS = window.SCHEMAS || {};
+  function figureHtml(key) {
+    const f = SCHEMAS[key];
+    if (!f) return '';
+    return `<div class="fig-img" role="img" aria-label="${esc(f.titre || '')}">${f.svg}</div>` +
+      `<figcaption>${f.titre ? '<b>' + esc(f.titre) + '.</b> ' : ''}${f.legende || ''}<span class="fig-zoom">🔍 Toucher pour agrandir</span></figcaption>`;
+  }
+  function renderFigures(root) {
+    $$('figure[data-schema]', root).forEach((fig) => {
+      const key = fig.dataset.schema;
+      if (!SCHEMAS[key]) { fig.remove(); return; }
+      fig.classList.add('fig');
+      fig.innerHTML = figureHtml(key);
+      fig.onclick = () => openFigure(key);
+    });
+  }
+  function openFigure(key) {
+    const f = SCHEMAS[key]; if (!f) return;
+    const root = $('#modal-root');
+    root.innerHTML = `<div class="modal-backdrop fig-modal"><div class="modal" role="dialog" aria-modal="true">
+      <div class="row" style="margin-bottom:8px"><b style="flex:1">${esc(f.titre || 'Schéma')}</b><button class="icon-btn" id="fig-close" aria-label="Fermer">✕</button></div>
+      <div class="fig-big">${f.svg}</div>
+      ${f.legende ? `<p class="small muted" style="margin:10px 0 0">${f.legende}</p>` : ''}
+    </div></div>`;
+    const close = () => { root.innerHTML = ''; };
+    $('#fig-close').onclick = close;
+    $('.modal-backdrop', root).onclick = (e) => { if (e.target.classList.contains('modal-backdrop')) close(); };
+  }
+
   function viewChapter(id) {
     const c = CHAPITRES.find((x) => x.id === id);
     if (!c) return viewHome();
@@ -374,6 +404,7 @@
         ${prev ? `<a href="#/chapitre/${prev.id}"><small>← Précédent</small>${esc(prev.titre)}</a>` : '<span style="flex:1"></span>'}
         ${next ? `<a class="next" href="#/chapitre/${next.id}"><small>Suivant →</small>${esc(next.titre)}</a>` : '<span style="flex:1"></span>'}
       </div>`;
+    renderFigures(app);
     bindNotions(c.cartes || [], c.id, label);
     bindExercices(c.exercices || [], c.id, label);
     $('#btn-done').onclick = () => {
@@ -432,9 +463,11 @@
         <div class="small muted" style="margin-top:10px">Où la trouver :</div>
         <div class="tags">${(m.produits || []).map((p) => `<span class="tag">${esc(p)}</span>`).join('')}</div>
       </div>
+      ${SCHEMAS['mol-' + m.id] ? `<figure data-schema="mol-${m.id}"></figure>` : ''}
       <article class="content">${m.contenu}</article>
       ${notionsHtml(m.cartes, 'mol-' + m.id, label)}
       ${exercicesHtml(m.exercices, 'mol-' + m.id)}`;
+    renderFigures(app);
     bindNotions(m.cartes || [], 'mol-' + m.id, label, 'molecule');
     bindExercices(m.exercices || [], 'mol-' + m.id, label);
     $$('.content a[data-mol]').forEach((a) => a.href = '#/molecule/' + a.dataset.mol);
@@ -793,7 +826,7 @@
     location.reload();
   }
 
-  const WATCHED = ['./', './index.html', './style.css', './app.js', './config.js', './data/parties.js', './data/partie1.js', './data/partie2.js', './data/partie3.js', './data/partie4.js', './data/partie5.js', './data/partie6.js', './data/molecules.js', './data/molecules-quotidien.js'];
+  const WATCHED = ['./', './index.html', './style.css', './app.js', './config.js', './data/parties.js', './data/partie1.js', './data/partie2.js', './data/partie3.js', './data/partie4.js', './data/partie5.js', './data/partie6.js', './data/molecules.js', './data/molecules-quotidien.js', './data/schemas-1.js', './data/schemas-2.js', './data/schemas-3.js', './data/schemas-molecules.js'];
   let lastCheck = 0;
   async function checkForUpdates(manual) {
     if (!navigator.onLine) { if (manual) toast('Hors ligne'); return; }

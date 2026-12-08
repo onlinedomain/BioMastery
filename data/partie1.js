@@ -19,9 +19,13 @@ window.CHAPITRES.push(
 <p>Le nombre de protons définit l'élément : 1 proton = hydrogène (H), 6 = carbone (C), 7 = azote (N), 8 = oxygène (O). Un atome « normal » a autant d'électrons que de protons : il est électriquement neutre.</p>
 <div class="box analogie"><span class="box-title">🔭 Analogie</span>Si le noyau avait la taille d'une bille posée au centre d'un stade de foot, les électrons occuperaient les tribunes. Un atome est presque entièrement fait de vide !</div>
 
+<figure data-schema="atome"></figure>
+
 <h3>2. Les 6 éléments du vivant</h3>
 <p>Il existe plus de 110 éléments, mais ton corps est fait à environ 96 % de seulement quatre d'entre eux : <strong>C, H, O, N</strong>. Ajoute le phosphore (P) et le soufre (S) et tu as les 6 éléments principaux de toutes les molécules biologiques. Viennent ensuite, en petites quantités mais indispensables : calcium (os), sodium et potassium (nerfs), fer (sang), magnésium, chlore, iode…</p>
 <p>Pourquoi le <strong>carbone</strong> est-il la star du vivant ? Parce qu'il peut former <strong>4 liaisons</strong> à la fois. Il peut donc construire de longues chaînes, des branches, des anneaux : une variété infinie de formes, comme un Lego avec 4 tenons.</p>
+
+<figure data-schema="lire-formule"></figure>
 
 <h3>3. Pourquoi les atomes se lient-ils ?</h3>
 <p>Les atomes sont plus <strong>stables</strong> quand leur couche externe d'électrons est « complète » (le plus souvent : 8 électrons, la « règle de l'octet » ; 2 pour l'hydrogène). Pour y arriver, ils peuvent <strong>partager</strong>, <strong>donner</strong> ou <strong>recevoir</strong> des électrons. Ces échanges créent les liaisons chimiques.</p>
@@ -45,6 +49,8 @@ window.CHAPITRES.push(
 <h4>La liaison ionique : on donne</h4>
 <p>Quand la différence d'électronégativité est énorme, un atome arrache carrément un électron à l'autre. On obtient deux <strong>ions</strong> de charges opposées qui s'attirent. Exemple : le sel de cuisine, NaCl. Le sodium (Na) donne un électron au chlore (Cl) : on obtient Na⁺ et Cl⁻, qui s'empilent en cristal (les petits cubes que tu vois à la loupe dans le sel).</p>
 
+<figure data-schema="liaisons"></figure>
+
 <h3>4. Les liaisons faibles : la « colle » du vivant</h3>
 <p>Les liaisons covalentes construisent les molécules. Mais ce qui fait vraiment <em>fonctionner</em> le vivant, ce sont des attractions beaucoup plus faibles <strong>entre</strong> les molécules, qui se font et se défont en permanence.</p>
 <ul>
@@ -61,6 +67,8 @@ window.CHAPITRES.push(
 <li><strong>Le sel qui fond sur la route</strong> : les ions Na⁺ et Cl⁻ se séparent et s'entourent de molécules d'eau, ce qui empêche l'eau de former de la glace.</li>
 <li><strong>Le scotch et les post-it</strong> collent grâce aux forces de Van der Waals.</li>
 </ul></div>
+<figure data-schema="liaison-h"></figure>
+
 `,
   cartes: [
     { q: "De quoi est composé un atome ?", r: "Un noyau (protons + et neutrons neutres) entouré d'électrons (–) répartis en couches. Le nombre de protons définit l'élément." },
@@ -106,6 +114,8 @@ window.CHAPITRES.push(
    δ+       δ+</div>
 <p>Chaque molécule d'eau peut former jusqu'à <strong>4 liaisons hydrogène</strong> avec ses voisines. L'eau liquide est un réseau de liaisons qui se font et se défont des milliards de fois par seconde.</p>
 
+<figure data-schema="eau-polaire"></figure>
+
 <h3>2. Les propriétés étonnantes qui en découlent</h3>
 <ul>
   <li><strong>Liquide à température ambiante</strong> : une molécule aussi petite (le méthane CH₄ a une taille comparable) devrait être un gaz ! Ce sont les liaisons hydrogène qui la retiennent.</li>
@@ -120,6 +130,8 @@ window.CHAPITRES.push(
 <p>En revanche, les molécules <strong>apolaires</strong> (graisses, huiles, cire, essence) ne peuvent pas former de liaisons hydrogène avec l'eau. Elles sont <strong>hydrophobes</strong> (« qui craignent l'eau »).</p>
 <div class="box analogie"><span class="box-title">🔭 L'effet hydrophobe expliqué</span>Ce n'est pas que l'huile « repousse » l'eau. C'est que les molécules d'eau préfèrent rester entre elles, où elles peuvent former leurs liaisons hydrogène. Elles poussent donc les molécules d'huile à se regrouper, ce qui minimise la surface de contact. Comme des gens dans une soirée qui forment des groupes : ceux qui ne parlent pas la langue finissent ensemble dans un coin.</div>
 <p>Certaines molécules sont les deux à la fois : une tête hydrophile et une queue hydrophobe. On les appelle <strong>amphiphiles</strong>. C'est le cas du savon et des lipides de tes membranes cellulaires. Dans l'eau, elles s'organisent spontanément : têtes vers l'eau, queues cachées entre elles. On en reparle aux chapitres 3 et 6.</p>
+
+<figure data-schema="hydratation"></figure>
 
 <h3>4. Le pH : acides et bases</h3>
 <p>Une infime partie des molécules d'eau se dissocie spontanément : H₂O ⇌ H⁺ + OH⁻. Le H⁺ (un proton seul) s'accroche en réalité à une autre molécule d'eau (H₃O⁺), mais on simplifie en parlant de H⁺.</p>
@@ -139,6 +151,8 @@ window.CHAPITRES.push(
 <tr><td>9 – 10</td><td>Savon traditionnel</td></tr>
 <tr><td>12 – 13</td><td>Eau de Javel, déboucheur</td></tr>
 </table>
+
+<figure data-schema="echelle-ph"></figure>
 
 <h3>5. Pourquoi le pH compte autant en biologie</h3>
 <p>Les protéines ont des groupes chimiques qui peuvent gagner ou perdre des H⁺ selon le pH. Si le pH change, leurs charges changent, donc les liaisons faibles qui maintiennent leur forme aussi. Une protéine qui change de forme ne fonctionne plus (on le verra au chapitre 4). C'est pourquoi ton sang doit rester entre 7,35 et 7,45 : en dessous de 7 ou au-dessus de 7,8, c'est mortel.</p>
@@ -204,6 +218,9 @@ window.CHAPITRES.push(
 </ul>
 <div class="box analogie"><span class="box-title">🔭 Amidon vs cellulose</span>Mêmes briques, liaison différente : c'est comme un même collier de perles attaché avec des fermoirs différents. Ton corps a la clé pour un type de fermoir (amidon) mais pas pour l'autre (cellulose). Les vaches, elles, hébergent des bactéries qui ont cette clé.</div>
 
+<figure data-schema="oses"></figure>
+<figure data-schema="amidon-cellulose"></figure>
+
 <h3>2. Les lipides (graisses) : réserve, membranes, messagers</h3>
 <p>Leur point commun : ils sont <strong>hydrophobes</strong> (ou en partie). Ce ne sont pas de vrais polymères, mais des assemblages.</p>
 <h4>Les triglycérides : la réserve d'énergie</h4>
@@ -218,6 +235,11 @@ window.CHAPITRES.push(
 <h4>Les stéroïdes</h4>
 <p>Quatre anneaux de carbone soudés. Le <strong>cholestérol</strong> (qui rigidifie les membranes, et à partir duquel on fabrique les autres stéroïdes), les hormones sexuelles (œstrogènes, testostérone), le cortisol, la vitamine D.</p>
 
+<figure data-schema="acides-gras"></figure>
+<figure data-schema="triglyceride"></figure>
+<figure data-schema="phospholipide"></figure>
+<figure data-schema="steroides"></figure>
+
 <h3>3. Les protéines : les ouvrières de la cellule</h3>
 <p>Les briques sont les <strong>acides aminés</strong>. Il en existe <strong>20</strong> dans le vivant. Chacun a une partie commune (qui permet de les enchaîner) et une <strong>chaîne latérale</strong> différente : certaines hydrophobes, d'autres polaires, chargées + ou –, petites ou encombrantes.</p>
 <p>Une protéine est une chaîne de quelques dizaines à plusieurs milliers d'acides aminés. Avec 20 « lettres », les combinaisons sont infinies. Ton corps fabrique des dizaines de milliers de protéines différentes :</p>
@@ -230,6 +252,9 @@ window.CHAPITRES.push(
 </ul>
 <p>Le secret des protéines, c'est leur <strong>forme 3D</strong> : la chaîne se replie sur elle-même de façon très précise. On consacre tout le chapitre 4 à ce repliement.</p>
 <p>Sur les 20 acides aminés, 9 sont <strong>essentiels</strong> : tu dois les trouver dans ton alimentation, car tu ne sais pas les fabriquer.</p>
+
+<figure data-schema="acides-amines"></figure>
+<figure data-schema="liaison-peptidique"></figure>
 
 <h3>4. Les acides nucléiques : l'information</h3>
 <p>L'<strong>ADN</strong> et l'<strong>ARN</strong>. Les briques sont des <strong>nucléotides</strong>, chacun composé d'un sucre, d'un phosphate et d'une <strong>base</strong> (A, T, G, C pour l'ADN ; U remplace T dans l'ARN). L'ordre des bases forme un code qui contient les « plans » de toutes tes protéines (Partie 3).</p>
@@ -249,6 +274,8 @@ window.CHAPITRES.push(
 <li><strong>Pourquoi l'huile de coco est solide au frigo</strong> : elle est très riche en acides gras saturés, qui s'empilent bien.</li>
 <li><strong>Les pâtes « al dente »</strong> ont un index glycémique plus bas : l'amidon moins gonflé d'eau est plus lent à hydrolyser.</li>
 </ul></div>
+<figure data-schema="nucleotide"></figure>
+
 `,
   cartes: [
     { q: "Quelles sont les 4 grandes familles de molécules du vivant ?", r: "Glucides, lipides, protéines, acides nucléiques." },
@@ -294,6 +321,8 @@ window.CHAPITRES.push(
 <div class="box analogie"><span class="box-title">🔭 Analogie</span>Imagine un long collier de perles magnétiques de 20 couleurs. Certaines s'attirent, d'autres se repoussent, certaines fuient l'eau. Lâche-le dans l'eau : il se replie tout seul dans une forme précise, toujours la même pour une séquence donnée. C'est ça, le repliement d'une protéine.</div>
 <p>Le plus fou, c'est que l'information de la forme finale est contenue dans la séquence elle-même. Prédire la forme à partir de la séquence a été un casse-tête pendant 50 ans, jusqu'à l'arrivée d'outils d'intelligence artificielle comme AlphaFold (prix Nobel de chimie 2024).</p>
 
+<figure data-schema="niveaux-proteine"></figure>
+
 <h3>2. Le modèle clé-serrure (et la main dans le gant)</h3>
 <p>Une protéine possède souvent une petite poche ou un creux, le <strong>site actif</strong> (pour une enzyme) ou le <strong>site de liaison</strong> (pour un récepteur). Seule une molécule de forme et de charges complémentaires peut s'y loger. Elle s'accroche par des <strong>liaisons faibles</strong> : liaisons hydrogène, interactions ioniques, Van der Waals.</p>
 <p>En réalité, la serrure n'est pas rigide : la protéine s'ajuste un peu autour de la molécule, comme un gant autour d'une main. On parle d'<strong>ajustement induit</strong>.</p>
@@ -303,6 +332,8 @@ window.CHAPITRES.push(
   <li>à un récepteur de ne réagir qu'à une hormone précise ;</li>
   <li>à un <strong>médicament</strong> de bloquer une protéine en prenant la place de la molécule naturelle (onglet Molécules).</li>
 </ul>
+
+<figure data-schema="cle-serrure"></figure>
 
 <h3>3. La chiralité : la main gauche et la main droite</h3>
 <p>Un carbone relié à 4 groupes différents peut exister en deux versions qui sont des images l'une de l'autre dans un miroir, mais pas superposables. Exactement comme tes mains : même composition, mais un gant droit ne va pas à la main gauche. Ces deux versions sont des <strong>énantiomères</strong>.</p>
@@ -314,6 +345,8 @@ window.CHAPITRES.push(
 <li><strong>Le drame de la thalidomide</strong> (années 1950-60) : prescrite aux femmes enceintes contre les nausées, une de ses formes provoquait de graves malformations. Le corps convertissant une forme en l'autre, isoler la « bonne » n'aurait même pas suffi. Ce scandale a profondément renforcé la réglementation des médicaments.</li>
 </ul></div>
 
+<figure data-schema="carvone"></figure>
+
 <h3>4. La dénaturation : quand la forme se perd</h3>
 <p>Puisque la forme d'une protéine tient surtout grâce à des liaisons faibles, tout ce qui perturbe ces liaisons peut la déplier : c'est la <strong>dénaturation</strong>. La séquence reste intacte, mais la forme (donc la fonction) est perdue.</p>
 <ul>
@@ -322,6 +355,8 @@ window.CHAPITRES.push(
   <li><strong>L'alcool</strong> : il perturbe les liaisons hydrogène et les interactions hydrophobes. C'est pour ça que le gel hydroalcoolique (à 60-70 %) tue les bactéries et les virus enveloppés : il dénature leurs protéines et dissout leurs membranes.</li>
   <li><strong>La fièvre</strong> : au-delà de 41-42 °C, certaines protéines humaines commencent à se déstabiliser, ce qui explique pourquoi une fièvre très élevée devient dangereuse.</li>
 </ul>
+
+<figure data-schema="denaturation"></figure>
 
 <h3>5. Quand le repliement tourne mal</h3>
 <p>Une seule erreur dans la séquence peut changer la forme. Dans la <strong>drépanocytose</strong>, un seul acide aminé sur 146 est changé dans une chaîne de l'hémoglobine (un acide aminé chargé remplacé par un hydrophobe). Ce petit « patch » collant fait s'agréger les hémoglobines en longues fibres qui déforment les globules rouges en faucille.</p>

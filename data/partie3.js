@@ -22,6 +22,8 @@ window.CHAPITRES.push(
 Brin 2 :  T – A – C – G – G – T – A – C</div>
 <p>Cette complémentarité est la clé de tout : elle permet de <strong>copier</strong> l'ADN (chaque brin sert de modèle pour reconstruire l'autre) et de <strong>réparer</strong> une erreur sur un brin grâce à l'autre.</p>
 
+<figure data-schema="double-helice"></figure>
+
 <h3>2. Le génome humain en chiffres</h3>
 <ul>
   <li>Environ <strong>3,2 milliards</strong> de paires de bases dans un jeu complet. Imprimé, cela ferait environ 1 000 annuaires téléphoniques.</li>
@@ -41,6 +43,8 @@ Brin 2 :  T – A – C – G – G – T – A – C</div>
   <li>Les zones très compactées sont « fermées » : leurs gènes sont silencieux.</li>
 </ul>
 <p>Juste avant la division cellulaire, l'ADN se compacte au maximum pour former les <strong>chromosomes</strong> en forme de X qu'on voit au microscope.</p>
+
+<figure data-schema="compaction"></figure>
 
 <h3>5. Les chromosomes</h3>
 <p>Ton ADN est découpé en <strong>46 chromosomes</strong>, rangés en <strong>23 paires</strong> : 22 paires d'« autosomes » (numérotées de 1 à 22, du plus grand au plus petit) et 1 paire de <strong>chromosomes sexuels</strong> (XX en général chez la femme, XY chez l'homme). Le chromosome Y porte notamment le gène <em>SRY</em> qui déclenche le développement des testicules.</p>
@@ -114,6 +118,8 @@ Brin 2 :  T – A – C – G – G – T – A – C</div>
 </ul>
 <p>En recollant les exons de différentes façons (<strong>épissage alternatif</strong>), un même gène peut produire plusieurs protéines différentes. C'est une des raisons pour lesquelles 20 000 gènes suffisent à fabriquer bien plus de 20 000 protéines.</p>
 
+<figure data-schema="transcription-traduction"></figure>
+
 <h3>3. Le code génétique : un dictionnaire de 3 lettres</h3>
 <p>Comment traduire une langue de 4 lettres (A, U, G, C) en une langue de 20 acides aminés ? Par mots de <strong>3 lettres</strong>, appelés <strong>codons</strong>. Avec 4 lettres, on peut faire 4 × 4 × 4 = <strong>64 codons</strong> possibles.</p>
 <ul>
@@ -137,6 +143,8 @@ Brin 2 :  T – A – C – G – G – T – A – C</div>
 <div class="schema">ARNm :   5'- AUG  GCA  UUU  GGA  UAA -3'
           ↓    ↓    ↓    ↓    ↓
 Protéine:  Met - Ala - Phe - Gly  STOP</div>
+
+<figure data-schema="ribosome"></figure>
 
 <h3>5. Allumer et éteindre les gènes</h3>
 <p>La cellule ne fabrique pas toutes ses protéines en même temps. Des protéines appelées <strong>facteurs de transcription</strong> se fixent sur l'ADN près des gènes et favorisent (ou bloquent) le travail de l'ARN polymérase. Elles répondent à des signaux : hormones, stress, nutriments, lumière… C'est ainsi que les hormones stéroïdes (cortisol, œstrogènes) agissent : elles entrent dans la cellule, s'accrochent à un récepteur qui est lui-même un facteur de transcription, et modifient la lecture de certains gènes. C'est aussi le mode d'action de la <a data-mol="cortisone">cortisone</a>.</p>
@@ -203,6 +211,8 @@ Protéine:  Met - Ala - Phe - Gly  STOP</div>
 </ul>
 <p>Résultat : à part les vrais jumeaux, deux enfants des mêmes parents ne sont jamais génétiquement identiques.</p>
 
+<figure data-schema="crossing-over"></figure>
+
 <h3>3. Dominant, récessif : les règles de l'hérédité</h3>
 <p>Pour chaque gène, tu as deux allèles (un par parent). Quand ils sont différents :</p>
 <ul>
@@ -222,6 +232,8 @@ Protéine:  Met - Ala - Phe - Gly  STOP</div>
 <p>Attention : la plupart des caractères (taille, couleur de peau, risque de diabète, intelligence…) dépendent de <strong>nombreux gènes</strong> et de l'<strong>environnement</strong>. Les règles simples ne s'appliquent qu'aux caractères gouvernés par un seul gène.</p>
 <p>Cas particulier : les gènes situés sur le <strong>chromosome X</strong>. Les hommes (XY) n'en ont qu'un exemplaire : un allèle récessif s'exprime donc chez eux. C'est pourquoi le daltonisme et l'hémophilie touchent beaucoup plus les hommes.</p>
 
+<figure data-schema="punnett"></figure>
+
 <h3>4. L'évolution par sélection naturelle</h3>
 <p>Le mécanisme proposé par Darwin repose sur trois constats simples :</p>
 <ol>
@@ -236,6 +248,8 @@ Protéine:  Met - Ala - Phe - Gly  STOP</div>
 <li><strong>La digestion du lait</strong> : chez la plupart des mammifères, la lactase s'éteint après le sevrage. Chez les populations d'éleveurs (Europe du Nord, certaines régions d'Afrique de l'Est), des mutations qui maintiennent la lactase à l'âge adulte se sont répandues en quelques milliers d'années, car boire du lait était un avantage.</li>
 <li><strong>Drépanocytose et paludisme</strong> : être porteur d'un seul allèle de la drépanocytose protège en partie contre le paludisme. C'est pourquoi cet allèle est fréquent là où le paludisme sévit.</li>
 </ul></div>
+
+<figure data-schema="selection"></figure>
 
 <h3>5. Tous cousins</h3>
 <p>Le code génétique universel, les mêmes molécules (ATP, ribosomes, ADN), des gènes en commun : tout indique que tous les êtres vivants descendent d'un ancêtre commun ayant vécu il y a plus de 3,5 milliards d'années. Tu partages environ 98-99 % de ton ADN avec le chimpanzé, et une part étonnante de tes gènes a un équivalent chez la levure de boulanger.</p>
@@ -284,6 +298,8 @@ Protéine:  Met - Ala - Phe - Gly  STOP</div>
 <p>L'astuce géniale : l'enzyme utilisée vient d'une bactérie des sources chaudes (<em>Thermus aquaticus</em>), donc elle résiste aux 95 °C sans être dénaturée (chapitre 7 !).</p>
 <div class="box vie"><span class="box-title">🌍 Usages</span>Tests Covid PCR (après une étape qui convertit l'ARN du virus en ADN), tests de paternité, police scientifique, diagnostic de maladies génétiques, détection d'OGM ou de fraudes alimentaires (du cheval dans des lasagnes « pur bœuf »).</div>
 
+<figure data-schema="pcr"></figure>
+
 <h3>2. L'ADN recombinant : faire fabriquer des protéines humaines</h3>
 <p>Puisque le code génétique est universel (chapitre 10), une bactérie peut lire un gène humain. Le principe :</p>
 <ol>
@@ -303,6 +319,8 @@ Protéine:  Met - Ala - Phe - Gly  STOP</div>
 </ul>
 <p>Applications : recherche (comprendre à quoi sert un gène en l'éteignant), agriculture, et en médecine. Depuis fin 2023, un premier traitement basé sur CRISPR est autorisé contre la drépanocytose et la bêta-thalassémie : on modifie les cellules souches du sang du patient pour réactiver la production d'une hémoglobine fœtale, puis on les lui réinjecte.</p>
 <div class="box attention"><span class="box-title">⚖️ Questions éthiques</span>Modifier les cellules d'un patient (thérapie somatique) ne concerne que lui. Modifier un embryon (modification germinale) changerait l'ADN de ses descendants : c'est interdit dans la plupart des pays. En 2018, un chercheur chinois a créé les premiers bébés génétiquement modifiés et a été condamné à de la prison.</div>
+
+<figure data-schema="crispr"></figure>
 
 <h3>4. Les vaccins à ARN messager</h3>
 <p>Plutôt que d'injecter le virus (atténué ou inactivé) ou une de ses protéines, on injecte l'<strong>ARNm</strong> qui code une protéine du virus (pour le Covid : la protéine Spike). Cet ARNm est protégé dans de minuscules bulles de lipides (nanoparticules lipidiques) qui fusionnent avec la membrane des cellules (chapitre 6).</p>

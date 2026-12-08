@@ -40,10 +40,14 @@ window.CHAPITRES.push(
   <li><strong>Récepteurs-enzymes</strong> : le ligand active une enzyme accrochée au récepteur (souvent une kinase, qui ajoute des phosphates). Exemple : le récepteur de l'insuline, ceux des facteurs de croissance. Beaucoup de médicaments anticancéreux modernes bloquent ce type de récepteurs.</li>
 </ul>
 
+<figure data-schema="recepteurs"></figure>
+
 <h3>5. Les seconds messagers et l'amplification</h3>
 <p>Le ligand (le « premier messager ») ne rentre pas dans la cellule. À l'intérieur, le récepteur active des enzymes qui fabriquent en masse de petites molécules relais : les <strong>seconds messagers</strong>. Les plus connus sont l'<strong>AMP cyclique</strong> (AMPc) et le <strong>calcium</strong> (Ca²⁺).</p>
 <p>Chaque étape multiplie le signal : 1 molécule d'adrénaline → 1 récepteur → des dizaines de protéines G → des centaines d'AMPc → des milliers d'enzymes activées → des millions de molécules de glucose libérées par le foie. C'est une <strong>cascade d'amplification</strong>. Voilà pourquoi une quantité infime d'hormone a des effets puissants en quelques secondes.</p>
 <div class="box analogie"><span class="box-title">🔭 Analogie</span>Le ligand est un coup de fil au standard (le récepteur). La standardiste prévient 10 chefs de service (protéines G), qui envoient chacun 100 mails (AMPc), lus par toute l'entreprise (enzymes). Un seul appel mobilise des milliers de personnes.</div>
+
+<figure data-schema="cascade"></figure>
 
 <h3>6. Agonistes et antagonistes : comment agissent les médicaments</h3>
 <p>Un médicament qui cible un récepteur imite ou bloque le ligand naturel :</p>
@@ -52,6 +56,10 @@ window.CHAPITRES.push(
   <li><strong>Antagoniste</strong> : se fixe <strong>sans activer</strong>, et empêche le ligand naturel de venir. Une clé qui entre dans la serrure mais ne tourne pas, et la bloque. Ex : les <a data-mol="cetirizine">antihistaminiques</a> bloquent les récepteurs de l'histamine ; les bêtabloquants bloquent ceux de l'adrénaline sur le cœur ; la naloxone bloque les récepteurs opioïdes (antidote des overdoses).</li>
 </ul>
 <p>L'<strong>affinité</strong> mesure la force avec laquelle une molécule s'accroche au récepteur. La naloxone, par exemple, a une affinité plus forte que la morphine pour le même récepteur : elle la déloge.</p>
+
+<figure data-schema="agoniste-antagoniste"></figure>
+<figure data-schema="adenosine-cafeine"></figure>
+<figure data-schema="nicotine-ach"></figure>
 
 <h3>7. Désensibilisation et tolérance</h3>
 <p>Quand un récepteur est stimulé trop souvent ou trop fort, la cellule se protège : elle le désactive, ou retire une partie de ses récepteurs de la membrane (en les avalant par endocytose). C'est la <strong>désensibilisation</strong>. Il faut alors plus de molécule pour le même effet : c'est la <strong>tolérance</strong>. À l'arrêt, avec moins de récepteurs, le manque se fait sentir. C'est la base du <strong>sevrage</strong>.</p>
@@ -103,6 +111,8 @@ window.CHAPITRES.push(
   <li>Les <strong>terminaisons</strong> de l'axone forment des <strong>synapses</strong> avec d'autres cellules.</li>
 </ul>
 
+<figure data-schema="neurone"></figure>
+
 <h3>2. Le neurone au repos : une batterie chargée</h3>
 <p>Grâce à la pompe Na⁺/K⁺ (chapitre 6), il y a beaucoup de <strong>Na⁺ dehors</strong> et beaucoup de <strong>K⁺ dedans</strong>. Au repos, des canaux laissent un peu fuir le K⁺ vers l'extérieur, ce qui rend l'intérieur négatif : environ <strong>–70 millivolts</strong>. C'est le <strong>potentiel de repos</strong>. Le neurone est comme un ressort tendu, prêt à se détendre.</p>
 
@@ -116,6 +126,8 @@ window.CHAPITRES.push(
 <p>Chaque zone qui se dépolarise déclenche la suivante : le signal se propage le long de l'axone comme une vague de dominos. C'est du <strong>tout ou rien</strong> : un potentiel d'action est toujours de la même taille. L'intensité d'une sensation est codée par la <strong>fréquence</strong> des signaux (une douleur forte = des salves rapides), pas par leur taille.</p>
 <p>Avec la myéline, le signal « saute » d'un trou de la gaine au suivant : il peut atteindre <strong>120 m/s</strong> (430 km/h), contre environ 1 m/s sans myéline. Dans la <strong>sclérose en plaques</strong>, le système immunitaire attaque la myéline : les signaux ralentissent ou se perdent.</p>
 <div class="box vie"><span class="box-title">💊 Les anesthésiques locaux</span>La <a data-mol="lidocaine">lidocaïne</a> du dentiste bloque les canaux à sodium des nerfs. Sans entrée de Na⁺, pas de potentiel d'action : le message de douleur ne part jamais vers le cerveau. Certaines toxines (comme la tétrodotoxine du poisson-globe) bloquent ces mêmes canaux, mais partout, ce qui paralyse les muscles respiratoires.</div>
+
+<figure data-schema="potentiel-action"></figure>
 
 <h3>4. La synapse : le passage de l'électrique au chimique</h3>
 <p>Les neurones ne se touchent pas : il reste un minuscule espace d'environ 20 nanomètres, la <strong>fente synaptique</strong>. Le signal doit le franchir sous forme chimique.</p>
@@ -133,6 +145,8 @@ window.CHAPITRES.push(
           (fente synaptique ~20 nm)</div>
 <p>Chaque étape (libération, récepteur, destruction, recapture) est une cible possible pour un médicament ou une drogue.</p>
 
+<figure data-schema="synapse"></figure>
+
 <h3>5. Les principaux neurotransmetteurs</h3>
 <table>
 <tr><th>Neurotransmetteur</th><th>Rôles principaux</th><th>Molécules qui le modifient</th></tr>
@@ -145,6 +159,8 @@ window.CHAPITRES.push(
 <tr><td><strong>Endorphines</strong></td><td>Antidouleur naturel, bien-être</td><td>Morphine, codéine (imitent)</td></tr>
 </table>
 <div class="box attention"><span class="box-title">💡 Nuance importante</span>On présente souvent la dopamine comme « l'hormone du plaisir » et la sérotonine comme « l'hormone du bonheur ». C'est très simplifié : la dopamine est surtout liée à la <strong>motivation</strong> et à l'apprentissage de ce qui mérite d'être recherché (le « vouloir » plus que le « aimer »). Et la dépression ne se résume pas à un manque de sérotonine.</div>
+
+<figure data-schema="neurotransmetteurs"></figure>
 
 <h3>6. Comment les substances agissent sur la synapse</h3>
 <ul>
@@ -206,6 +222,8 @@ window.CHAPITRES.push(
 <li><strong>Le goût d'un aliment, c'est surtout son odeur</strong>, perçue par l'arrière du nez quand tu mâches. Pince-toi le nez : une pomme et un oignon cru deviennent difficiles à distinguer !</li>
 </ul></div>
 
+<figure data-schema="odorat-code"></figure>
+
 <h3>2. Le goût : 5 saveurs de base</h3>
 <p>Sur la langue, les <strong>bourgeons du goût</strong> contiennent des cellules spécialisées. Contrairement à une idée reçue, il n'y a pas de « carte de la langue » : toutes les zones perçoivent toutes les saveurs.</p>
 <ul>
@@ -227,10 +245,14 @@ window.CHAPITRES.push(
 <p>Ces découvertes ont valu le prix Nobel 2021 à David Julius (qui a utilisé la capsaïcine pour trouver TRPV1) et Ardem Patapoutian.</p>
 <div class="box vie"><span class="box-title">🌶️ Pourquoi l'eau ne calme pas le piment</span>La capsaïcine est <strong>hydrophobe</strong> (chapitre 2) : l'eau ne la dissout pas, elle la répand dans la bouche. Le lait, le yaourt (graisses et une protéine, la caséine) ou un aliment gras la dissolvent et l'emportent. Et l'alcool fort la dissout aussi… mais irrite lui-même.</div>
 
+<figure data-schema="trp-thermometre"></figure>
+
 <h3>4. La vision : un photon change la forme d'une molécule</h3>
 <p>Dans ta rétine, les cellules en <strong>bâtonnets</strong> (vision de nuit, noir et blanc) et en <strong>cônes</strong> (couleurs, 3 types : rouge, vert, bleu) contiennent un pigment : le <strong>rétinal</strong>, dérivé de la <strong>vitamine A</strong>, attaché à une protéine (opsine).</p>
 <p>Quand un photon frappe le rétinal, il le fait passer d'une forme coudée à une forme droite, en moins d'un millième de milliardième de seconde. Ce changement de forme active l'opsine (encore un RCPG !), et une cascade d'amplification transforme un seul photon en un signal électrique. Les bâtonnets peuvent détecter quelques photons à peine.</p>
 <p>C'est pourquoi une carence en vitamine A provoque une mauvaise vision nocturne (héméralopie), un problème encore fréquent dans certains pays. Le daltonisme vient le plus souvent d'un gène de cône rouge ou vert défectueux, situé sur le chromosome X (chapitre 11).</p>
+
+<figure data-schema="retinal"></figure>
 
 <h3>5. L'ouïe et le toucher : des canaux tirés mécaniquement</h3>
 <p>Dans l'oreille interne, les <strong>cellules ciliées</strong> portent des touffes de cils reliés par de minuscules filaments. Une vibration sonore fait pencher les cils, ce qui <strong>tire</strong> sur des canaux ioniques et les ouvre mécaniquement. Les sons trop forts peuvent casser ces cils, qui ne repoussent pas chez l'humain : c'est la cause principale de la surdité liée au bruit. Protège tes oreilles en concert !</p>
