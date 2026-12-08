@@ -1,0 +1,30 @@
+name: Rappel de révision
+
+on:
+  schedule:
+    # GitHub est en UTC : 18h UTC = 20h à Paris en été, 19h UTC = 20h à Paris en hiver.
+    # Le script n'envoie la notification que lorsqu'il est vraiment 20h à Paris.
+    - cron: '0 18 * * *'
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoyer tout de suite (test), quelle que soit l'heure"
+        type: boolean
+        default: true
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-audit --no-fund web-push@3
+      - run: node scripts/send-push.mjs
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}

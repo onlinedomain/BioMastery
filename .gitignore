@@ -1,0 +1,4 @@
+node_modules/
+*.txt
+vapid*.json
+.DS_Store
