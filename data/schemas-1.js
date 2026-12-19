@@ -571,7 +571,7 @@
     s += fl(420, 85, 450, 22, C.gris, 2, { k: 9 }) + t(444, 16, 'CO₂ (expiré)', { a: 'end', s: 12, c: C.gris, b: true });
     s += fl(390, 250, 410, 300, C.bleu, 2, { k: 9 }) + t(418, 300, 'H₂O', { a: 'start', s: 12, c: C.bleu, b: true });
     s += t(25, 318, 'Bilan : glucose + O₂ → CO₂ + H₂O + environ 30 à 32 ATP', { a: 'start', s: 13, b: true });
-    fig('respiration-vue', "La respiration cellulaire d'un coup d'œil", "Le glucose est d'abord coupé en deux dans le cytoplasme (peu d'ATP). Dans la mitochondrie, ses carbones partent en CO₂ (celui que tu expires) et ses électrons sont transmis à l'oxygène (celui que tu respires) : c'est là que se fait presque tout l'ATP.", svg(490, 330, s));
+    fig('respiration-vue', "La respiration cellulaire d'un coup d'œil", "Le glucose est d'abord coupé en deux dans le cytoplasme (peu d'ATP). Dans la mitochondrie, ses carbones partent en CO₂ (celui que l'on expire) et ses électrons sont transmis à l'oxygène (celui que l'on respire) : c'est là que se fait presque tout l'ATP.", svg(490, 330, s));
   })();
 
   // c8 — Chaîne respiratoire et ATP synthase

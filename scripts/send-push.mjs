@@ -7,8 +7,9 @@ import webpush from 'web-push';
 const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, PUSH_SUBSCRIPTION, FORCE, TZ_NAME = 'Europe/Paris', HEURE = '20' } = process.env;
 
 if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !PUSH_SUBSCRIPTION) {
-  console.error('❌ Secrets manquants : VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et PUSH_SUBSCRIPTION sont nécessaires.');
-  process.exit(1);
+  // Sans secrets configurés, on s'arrête sans erreur : GitHub n'envoie donc pas d'e-mail d'échec.
+  console.log('Rappel non configuré (secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, PUSH_SUBSCRIPTION absents) : rien à envoyer.');
+  process.exit(0);
 }
 
 // GitHub ne connaît que l'heure UTC : le workflow tourne à 18h ET 19h UTC,
@@ -27,7 +28,7 @@ if (!Array.isArray(subs)) subs = [subs];
 
 const payload = JSON.stringify({
   title: 'Bio Micro · Révision',
-  body: "C'est l'heure de ta révision quotidienne 🧠"
+  body: "C'est l'heure de la révision quotidienne 🧠"
 });
 
 let ok = 0;
@@ -38,9 +39,9 @@ for (const sub of subs) {
   } catch (e) {
     console.error(`⚠️ Échec pour un appareil (${e.statusCode || ''}) : ${e.body || e.message}`);
     if (e.statusCode === 404 || e.statusCode === 410) {
-      console.error("   → Cet abonnement n'existe plus : réactive les notifications dans l'appli et mets à jour le secret PUSH_SUBSCRIPTION.");
+      console.error("   → Cet abonnement n'existe plus : réactiver les notifications dans l'application et mettre à jour le secret PUSH_SUBSCRIPTION.");
     }
   }
 }
 console.log(`✅ ${ok}/${subs.length} notification(s) envoyée(s).`);
-if (ok === 0) process.exit(1);
+// Pas d'échec du workflow (donc pas d'e-mail de GitHub) même si aucun appareil n'a pu être joint.

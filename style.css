@@ -320,5 +320,13 @@ code.copy { display: block; white-space: pre-wrap; word-break: break-all; backgr
 @media (orientation: landscape) and (max-height: 600px) { .fig-big svg { max-height: 78vh; } }
 
 /* Encadré « Pourquoi ? » : le mécanisme derrière une affirmation */
-.box.pourquoi { background: var(--why-soft, #f1ecfe); border-color: var(--why, #7c3aed); }
-@media (prefers-color-scheme: dark) { .box.pourquoi { --why-soft: #261d3d; --why: #a78bfa; } }
+.content .objectifs { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 4px 0 18px; background: var(--surface-2); }
+.content .objectifs .box-title { font-weight: 750; display: block; margin-bottom: 6px; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.content .objectifs ul { margin: 0; }
+.content .recap { margin: 34px 0 6px; padding: 4px 16px 10px; border-radius: 14px; background: var(--primary-soft); border: 1px solid var(--primary); }
+.content .recap h3 { margin-top: 14px; }
+.content .recap h4 { margin: 14px 0 6px; font-size: .95rem; }
+.content .recap ol { padding-left: 20px; }
+.content .recap dl { margin: 0 0 6px; }
+.content .recap dt { font-weight: 700; margin-top: 8px; }
+.content .recap dd { margin: 2px 0 0 0; padding-left: 12px; border-left: 2px solid var(--primary); }

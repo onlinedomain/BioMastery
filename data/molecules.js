@@ -101,7 +101,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   exercices: [
     { niveau: 'appliquer',
       question: "<p>Un coureur prend de l'ibuprofène avant un marathon par une journée très chaude « pour ne pas avoir mal ». Pourquoi est-ce une mauvaise idée, en dehors même de l'estomac ?</p>",
-      indice: "Pense au rôle des prostaglandines de la COX-1 dans les reins.",
+      indice: "Penser au rôle des prostaglandines de la COX-1 dans les reins.",
       reponse: "<ul><li>Pendant un effort long et chaud, on se <b>déshydrate</b>, et le flux de sang vers les reins diminue (il est redirigé vers les muscles et la peau).</li><li>Dans ces conditions, les reins comptent sur les <b>prostaglandines</b> (produites par la COX) pour dilater leurs vaisseaux et maintenir leur irrigation.</li><li>L'ibuprofène bloque cette protection : risque d'<b>insuffisance rénale aiguë</b>.</li><li>En plus, il peut masquer des signaux de douleur utiles (une blessure), et favoriser les troubles digestifs, déjà fréquents chez les coureurs de fond.</li></ul>" }
   ]
 },
@@ -143,7 +143,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   ],
   exercices: [
     { niveau: 'approfondir',
-      question: "<p>Un chirurgien demande d'arrêter l'aspirine environ 7 jours avant une opération, alors que l'aspirine elle-même est éliminée du sang en quelques heures. Explique ce délai.</p>",
+      question: "<p>Un chirurgien demande d'arrêter l'aspirine environ 7 jours avant une opération, alors que l'aspirine elle-même est éliminée du sang en quelques heures. Expliquer ce délai.</p>",
       reponse: "<ul><li>L'aspirine disparaît vite du sang, mais son <b>effet persiste</b> : elle a modifié de façon covalente la COX-1 de toutes les plaquettes en circulation.</li><li>Ces plaquettes, sans noyau, ne peuvent pas fabriquer de nouvelle enzyme : elles restent incapables de produire du thromboxane jusqu'à leur mort (durée de vie de 7 à 10 jours).</li><li>Il faut donc attendre que la moelle osseuse ait produit suffisamment de <b>nouvelles plaquettes</b> non bloquées (environ 10 % sont renouvelées chaque jour) pour retrouver une coagulation proche de la normale.</li><li>(Dans certains cas, le chirurgien préfère au contraire maintenir l'aspirine si le risque de caillot est plus grave que celui de saignement : c'est une décision médicale.)</li></ul>" }
   ]
 },
@@ -273,7 +273,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   ],
   exercices: [
     { niveau: 'approfondir',
-      question: "<p>Pourquoi la pénicilline tue-t-elle surtout les bactéries qui se multiplient activement, et beaucoup moins celles qui sont « en dormance » ? Fais le lien avec l'osmose.</p>",
+      question: "<p>Pourquoi la pénicilline tue-t-elle surtout les bactéries qui se multiplient activement, et beaucoup moins celles qui sont « en dormance » ? Établir le lien avec l'osmose.</p>",
       reponse: "<ul><li>La pénicilline ne détruit pas la paroi existante : elle empêche de <b>construire</b> de nouveaux ponts.</li><li>Une bactérie qui grandit et se divise doit en permanence <b>ouvrir</b> sa paroi (grâce à d'autres enzymes) pour insérer du nouveau matériel, puis la refermer. Sous pénicilline, elle ouvre mais ne peut plus refermer : des zones fragiles apparaissent.</li><li>La pression osmotique (l'eau qui entre dans le cytoplasme très concentré) fait alors gonfler et éclater la bactérie à ces endroits.</li><li>Une bactérie en dormance ne remanie presque pas sa paroi : elle reste intacte et survit. C'est l'une des raisons de certains échecs de traitement et des infections chroniques.</li></ul>" }
   ]
 },
@@ -330,7 +330,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   chapitres: ['c3', 'c7', 'c17'],
   contenu: `
 <h3>D'où vient le cholestérol ?</h3>
-<p>Contrairement à une idée reçue, la majeure partie de ton cholestérol (environ 70-80 %) est <strong>fabriquée par ton propre corps</strong>, surtout par le foie, et non apportée par l'alimentation. Le cholestérol est indispensable : membranes des cellules, hormones stéroïdes, vitamine D, bile (chapitres 3 et 16). Le problème, c'est son excès dans les LDL, qui favorise les plaques dans les artères (chapitre 17).</p>
+<p>Contrairement à une idée reçue, la majeure partie du cholestérol (environ 70-80 %) est <strong>fabriquée par l'organisme lui-même</strong>, surtout par le foie, et non apportée par l'alimentation. Le cholestérol est indispensable : membranes des cellules, hormones stéroïdes, vitamine D, bile (chapitres 3 et 16). Le problème, c'est son excès dans les LDL, qui favorise les plaques dans les artères (chapitre 17).</p>
 
 <h3>Comment ça marche ?</h3>
 <p>La fabrication du cholestérol est une longue chaîne d'environ 30 réactions. L'étape qui limite la vitesse de toute la chaîne est réalisée par l'enzyme <strong>HMG-CoA réductase</strong>. Les statines ont une partie qui <strong>imite</strong> le substrat de cette enzyme : elles occupent son site actif (inhibition <strong>compétitive</strong>, chapitre 7), et le foie fabrique moins de cholestérol.</p>
@@ -368,7 +368,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   chapitres: ['c10', 'c13', 'c18'],
   contenu: `
 <h3>Le cortisol, hormone naturelle</h3>
-<p>Tes glandes surrénales (au-dessus des reins) produisent le <strong>cortisol</strong>, une hormone <strong>stéroïde</strong> dérivée du cholestérol. Il augmente le matin et lors des stress. Il mobilise l'énergie (fait monter la glycémie) et <strong>freine l'inflammation et le système immunitaire</strong>, pour éviter qu'ils ne s'emballent. Les médicaments corticoïdes (prednisone, prednisolone, dexaméthasone…) sont des versions plus puissantes et plus durables du cortisol.</p>
+<p>Les glandes surrénales (au-dessus des reins) produisent le <strong>cortisol</strong>, une hormone <strong>stéroïde</strong> dérivée du cholestérol. Il augmente le matin et lors des stress. Il mobilise l'énergie (fait monter la glycémie) et <strong>freine l'inflammation et le système immunitaire</strong>, pour éviter qu'ils ne s'emballent. Les médicaments corticoïdes (prednisone, prednisolone, dexaméthasone…) sont des versions plus puissantes et plus durables du cortisol.</p>
 
 <h3>Comment ça marche ?</h3>
 <p>Étant hydrophobe, le corticoïde <strong>traverse la membrane</strong> des cellules (chapitre 13). Dans le cytoplasme, il se fixe sur son <strong>récepteur</strong>. Le couple entre dans le <strong>noyau</strong> et agit directement sur la lecture des gènes (chapitre 10) :</p>
@@ -458,7 +458,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   chapitres: ['c2', 'c6', 'c14'],
   contenu: `
 <h3>Comment ça marche ?</h3>
-<p>Un message de douleur voyage dans le nerf sous forme de <strong>potentiels d'action</strong>, qui dépendent de l'ouverture des <strong>canaux à sodium</strong> (chapitre 14). La lidocaïne se loge <strong>à l'intérieur</strong> de ces canaux et les bouche. Sans entrée de Na⁺, pas de dépolarisation, pas de potentiel d'action : le message ne part pas. Tu sens la pression (certaines fibres sont plus résistantes), mais pas la douleur.</p>
+<p>Un message de douleur voyage dans le nerf sous forme de <strong>potentiels d'action</strong>, qui dépendent de l'ouverture des <strong>canaux à sodium</strong> (chapitre 14). La lidocaïne se loge <strong>à l'intérieur</strong> de ces canaux et les bouche. Sans entrée de Na⁺, pas de dépolarisation, pas de potentiel d'action : le message ne part pas. La pression reste perçue (certaines fibres sont plus résistantes), mais pas la douleur.</p>
 <p>Elle agit en priorité sur les canaux qui s'ouvrent souvent (les nerfs très actifs, comme les fibres de la douleur) et sur les fibres fines, qui sont bloquées en premier.</p>
 
 <h3>Une histoire de pH : la molécule à deux visages</h3>
@@ -487,7 +487,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   ],
   exercices: [
     { niveau: 'approfondir',
-      question: "<p>En t'aidant de la notion de pH et de la forme chargée ou neutre, explique pourquoi un dentiste a parfois besoin de plusieurs injections pour endormir une dent avec un abcès.</p>",
+      question: "<p>En s'aidant de la notion de pH et de la forme chargée ou neutre, expliquer pourquoi un dentiste a parfois besoin de plusieurs injections pour endormir une dent avec un abcès.</p>",
       reponse: "<ul><li>Un abcès est un foyer d'infection et d'inflammation : le tissu est plus <b>acide</b> (pH plus bas) que la normale.</li><li>En milieu acide, la lidocaïne capte des H⁺ : la majorité des molécules sont sous forme <b>chargée</b>.</li><li>La forme chargée ne traverse pas la membrane lipidique du nerf (cœur hydrophobe, chapitre 6) : elle ne peut pas atteindre le canal à sodium par l'intérieur.</li><li>Résultat : moins de molécules actives arrivent à destination, l'effet est faible. Le dentiste peut injecter plus de produit, ou injecter <b>à distance</b>, sur le trajet du nerf, dans un tissu sain au pH normal (anesthésie « tronculaire »).</li></ul>" }
   ]
 },
@@ -501,7 +501,7 @@ Prostaglandines → inflammation, douleur, fièvre, crampes
   chapitres: ['c13', 'c14'],
   contenu: `
 <h3>Un système antidouleur naturel</h3>
-<p>Ton corps fabrique ses propres « morphines » : les <strong>endorphines</strong> et enképhalines. Elles sont libérées lors d'un stress intense, d'une blessure, ou d'un effort prolongé. Elles se fixent sur les <strong>récepteurs opioïdes</strong>, présents dans la moelle épinière, le cerveau et l'intestin. La morphine, extraite du pavot, est un <strong>agoniste</strong> de ces récepteurs (chapitre 13) : une fausse clé qui active la serrure.</p>
+<p>L'organisme fabrique ses propres « morphines » : les <strong>endorphines</strong> et enképhalines. Elles sont libérées lors d'un stress intense, d'une blessure, ou d'un effort prolongé. Elles se fixent sur les <strong>récepteurs opioïdes</strong>, présents dans la moelle épinière, le cerveau et l'intestin. La morphine, extraite du pavot, est un <strong>agoniste</strong> de ces récepteurs (chapitre 13) : une fausse clé qui active la serrure.</p>
 
 <h3>Comment ça marche ?</h3>
 <p>Les récepteurs opioïdes (surtout le type μ, « mu ») sont des RCPG. Une fois activés, ils freinent les neurones de deux façons :</p>

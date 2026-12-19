@@ -1,5 +1,5 @@
 /* Bio Micro — logique de l'application
- * Tout est stocké sur l'appareil (localStorage). Pense à exporter une sauvegarde de temps en temps (Réglages).
+ * Tout est stocké sur l'appareil (localStorage). Penser à exporter une sauvegarde de temps en temps (Réglages).
  */
 (function () {
   'use strict';
@@ -153,12 +153,12 @@
 
   function addCard(data, silent) {
     if (data.sourceId && Object.values(S.cards).some((c) => c.sourceId === data.sourceId)) {
-      if (!silent) toast('Cette carte est déjà dans ton paquet');
+      if (!silent) toast('Cette carte est déjà dans votre paquet');
       return null;
     }
     const c = newCard(data);
     S.cards[c.id] = c; save();
-    if (!silent) toast('✅ Carte ajoutée à ton paquet');
+    if (!silent) toast('✅ Carte ajoutée à votre paquet');
     return c;
   }
   // Les notions des chapitres et des fiches sont parfois réécrites (explications plus détaillées) :
@@ -273,11 +273,11 @@
     const next = CHAPITRES.find((c) => !S.chaptersDone[c.id]);
     let html = `
       <section class="card hero">
-        <h2>Comprendre le vivant, de l'atome à toi 🔬</h2>
+        <h2>Comprendre le vivant, de l'atome à l'organisme 🔬</h2>
         <p>${done} chapitre${done > 1 ? 's' : ''} terminé${done > 1 ? 's' : ''} sur ${CHAPITRES.length}</p>
         <div class="progress" style="margin:10px 0 14px"><i style="width:${pct}%"></i></div>
         <div class="row">
-          ${next ? `<a class="btn" href="#/chapitre/${next.id}">${done ? 'Continuer' : 'Commencer'} : ch. ${next.num}</a>` : '<span>🎉 Tu as tout terminé !</span>'}
+          ${next ? `<a class="btn" href="#/chapitre/${next.id}">${done ? 'Continuer' : 'Commencer'} : ch. ${next.num}</a>` : '<span>🎉 Tous les chapitres sont terminés !</span>'}
           ${due ? `<a class="btn" style="background:rgba(255,255,255,.18);color:#fff" href="#/revision">🧠 ${due} à réviser</a>` : ''}
         </div>
       </section>
@@ -304,7 +304,7 @@
   function notionsHtml(list, prefix, sourceLabel) {
     if (!list || !list.length) return '';
     let h = `<h2 class="section">🃏 Notions clés à retenir</h2>
-      <p class="muted small">Ajoute à ton paquet les notions que tu veux mémoriser durablement. Elles reviendront au bon moment dans l'onglet Révision.</p>`;
+      <p class="muted small">Ajoutez à votre paquet les notions que vous souhaitez mémoriser durablement. Elles reviendront au bon moment dans l'onglet Révision.</p>`;
     list.forEach((n, i) => {
       const sid = prefix + '-k' + i;
       const added = hasCard(sid);
@@ -327,21 +327,21 @@
       let n = 0;
       list.forEach((x, i) => { if (addCard({ q: x.q, r: x.r, type: type || 'concept', source: sourceLabel, sourceId: prefix + '-k' + i }, true)) n++; });
       $$('[data-add-notion]').forEach((b) => { b.textContent = '✓ Ajoutée'; b.disabled = true; b.classList.add('secondary'); });
-      toast(n ? `✅ ${n} carte${n > 1 ? 's' : ''} ajoutée${n > 1 ? 's' : ''}` : 'Toutes ces notions sont déjà dans ton paquet');
+      toast(n ? `✅ ${n} carte${n > 1 ? 's' : ''} ajoutée${n > 1 ? 's' : ''}` : 'Toutes ces notions sont déjà dans votre paquet');
     };
   }
 
   function exercicesHtml(list, prefix) {
     if (!list || !list.length) return '';
     let h = `<h2 class="section">✍️ Exercices de réflexion</h2>
-      <p class="muted small">Pas de QCM ici : écris ta réponse avec tes mots (elle est enregistrée), même si tu n'es pas sûr. C'est l'effort de formuler qui fait apprendre. Ensuite seulement, compare avec les éléments de réponse.</p>`;
+      <p class="muted small">Pas de QCM ici : rédigez votre réponse avec vos propres mots (elle est enregistrée), même en cas de doute. C'est l'effort de formulation qui permet d'apprendre. Comparez ensuite seulement avec les éléments de réponse.</p>`;
     list.forEach((e, i) => {
       const key = prefix + '-e' + i;
       const st = S.exercises[key] || {};
       h += `<div class="exo" data-exo="${i}" data-key="${key}">
         <span class="lvl ${e.niveau}">${LVL[e.niveau] || e.niveau}</span>
         <div class="question">${e.question}</div>
-        <textarea placeholder="Ta réponse, avec tes mots…" aria-label="Ta réponse">${esc(st.answer || '')}</textarea>
+        <textarea placeholder="Votre réponse, avec vos propres mots…" aria-label="Votre réponse">${esc(st.answer || '')}</textarea>
         <div class="row" style="justify-content:space-between"><span class="saved-flag"></span></div>
         <div class="actions">
           ${e.indice ? '<button class="btn secondary small" data-act="indice">💡 Indice</button>' : ''}
@@ -350,7 +350,7 @@
         <div class="reveal indice" hidden><b>💡 Indice :</b> ${e.indice || ''}</div>
         <div class="reveal reponse" hidden><b>✅ Éléments de réponse</b>${e.reponse}</div>
         <div class="eval" hidden>
-          <div class="small muted" style="margin-bottom:6px">Compare honnêtement avec ta réponse :</div>
+          <div class="small muted" style="margin-bottom:6px">Comparez honnêtement avec votre réponse :</div>
           <div class="row">
             <button class="btn secondary small" data-eval="ok">👍 J'avais l'essentiel</button>
             <button class="btn secondary small" data-eval="partiel">🤏 En partie</button>
@@ -387,7 +387,7 @@
         if (b.dataset.act === 'reponse') {
           if (!ta.value.trim() && !(S.exercises[key] || {}).revealed && !b.dataset.confirmed) {
             b.dataset.confirmed = '1'; b.textContent = 'Voir quand même';
-            toast("Essaie d'abord d'écrire quelque chose, même incomplet 😉");
+            toast("Essayez d'abord d'écrire quelque chose, même incomplet");
             return;
           }
           $('.reveal.reponse', box).hidden = false; st().revealed = true; save(); showEval();
@@ -395,7 +395,7 @@
         }
         if (b.dataset.eval) {
           st().eval = b.dataset.eval; save(); showEval();
-          if (b.dataset.eval === 'ko') toast('Astuce : transforme cet exercice en carte pour le revoir', 'Créer la carte', () => openExoCard());
+          if (b.dataset.eval === 'ko') toast('Conseil : transformez cet exercice en carte pour le revoir', 'Créer la carte', () => openExoCard());
           else toast('Noté !');
         }
         if (b.dataset.act === 'carte') openExoCard();
@@ -553,10 +553,10 @@
     app.innerHTML = `
       <section class="card hero">
         <h2>${total ? `${total} carte${total > 1 ? 's' : ''} à réviser` : 'Rien à réviser pour l\'instant ✨'}</h2>
-        <p>${total ? `${nNew} nouvelle${nNew > 1 ? 's' : ''} · ${learn} en apprentissage · ${rev} à revoir` : (all.length ? 'Reviens demain, ou ajoute de nouvelles notions depuis les chapitres.' : 'Ton paquet est vide : ouvre un chapitre et ajoute des notions clés.')}</p>
+        <p>${total ? `${nNew} nouvelle${nNew > 1 ? 's' : ''} · ${learn} en apprentissage · ${rev} à revoir` : (all.length ? 'Revenez demain, ou ajoutez de nouvelles notions depuis les chapitres.' : 'Votre paquet est vide : ouvrez un chapitre et ajoutez des notions clés.')}</p>
         ${total ? '<a class="btn" style="margin-top:14px" href="#/revision/session">▶ Commencer la révision</a>' : ''}
       </section>
-      ${notifOff ? '<a class="card" style="display:block;text-decoration:none;color:inherit" href="#/reglages">🔔 <b>Active le rappel de 20h</b><div class="small muted">Pour ne jamais oublier ta révision quotidienne →</div></a>' : ''}
+      ${notifOff ? '<a class="card" style="display:block;text-decoration:none;color:inherit" href="#/reglages">🔔 <b>Activer le rappel de 20h</b><div class="small muted">Pour ne jamais oublier la révision quotidienne →</div></a>' : ''}
       <div class="stats">
         <div class="stat"><b>${all.length}</b><span>cartes</span></div>
         <div class="stat"><b>${today}</b><span>révisées aujourd'hui</span></div>
@@ -569,9 +569,9 @@
       </div>
       <div class="card small">
         <b>Comment ça marche ?</b>
-        <p style="margin:6px 0 0">C'est la <b>répétition espacée</b> (comme Anki). Chaque carte revient juste avant que tu l'oublies. Lis la question, <b>réponds dans ta tête</b>, puis retourne la carte et note-toi honnêtement :</p>
+        <p style="margin:6px 0 0">C'est la <b>répétition espacée</b> (comme Anki). Chaque carte revient juste avant d'être oubliée. Lisez la question, <b>répondez mentalement</b>, puis retournez la carte et évaluez-vous honnêtement :</p>
         <ul style="margin:6px 0 0;padding-left:18px">
-          <li><b>À revoir</b> : tu ne savais pas, elle revient dans quelques minutes.</li>
+          <li><b>À revoir</b> : réponse inconnue, elle revient dans quelques minutes.</li>
           <li><b>Difficile</b> : trouvé mais avec effort, l'intervalle augmente peu.</li>
           <li><b>Bien</b> : trouvé correctement, l'intervalle est multiplié (≈ ×2,5).</li>
           <li><b>Facile</b> : évident, la carte part encore plus loin.</li>
@@ -597,7 +597,7 @@
         <div class="card-list-item" data-id="${c.id}">
           <div class="q">${esc(c.q)}</div>
           <div class="meta">${TYPES[c.type] || ''} · ${esc(c.source || 'Perso')} · ${c.state === 'new' ? 'nouvelle' : c.due <= now ? 'à revoir' : 'dans ' + fmtInterval(c.due - now)}</div>
-        </div>`).join('') : `<div class="empty"><div class="big">🃏</div>Aucune carte.<br>Ajoute des notions depuis les chapitres ou crée tes propres cartes avec le bouton ＋ en haut.</div>`;
+        </div>`).join('') : `<div class="empty"><div class="big">🃏</div>Aucune carte.<br>Ajoutez des notions depuis les chapitres ou créez vos propres cartes avec le bouton ＋ en haut.</div>`;
       $$('.card-list-item').forEach((el) => el.onclick = () => openCardEditor(S.cards[el.dataset.id], render));
     };
     render();
@@ -634,7 +634,7 @@
         const mins = Math.max(1, Math.round((Date.now() - startedAt) / MIN));
         app.innerHTML = `<div class="empty"><div class="big">🎉</div><h2>Session terminée !</h2>
           <p>${doneCount} réponse${doneCount > 1 ? 's' : ''} en ${mins} min. Série : ${streak()} jour${streak() > 1 ? 's' : ''} 🔥</p>
-          <p>Ton cerveau consolide pendant le sommeil : c'est exactement pour ça que réviser un peu chaque jour fonctionne.</p>
+          <p>Le cerveau consolide les souvenirs pendant le sommeil : c'est précisément pour cette raison que réviser un peu chaque jour est efficace.</p>
           <a class="btn" href="#/revision">Retour</a></div>`;
         return;
       }
@@ -711,12 +711,12 @@
       <label for="ce-q">Question (recto)</label>
       <textarea id="ce-q" placeholder="Ex : Pourquoi l'huile ne se mélange pas à l'eau ?">${esc(c.q)}</textarea>
       <label for="ce-r">Réponse (verso)</label>
-      <textarea id="ce-r" placeholder="Ta réponse, courte et précise">${esc(c.r)}</textarea>
+      <textarea id="ce-r" placeholder="Réponse courte et précise">${esc(c.r)}</textarea>
       <label for="ce-t">Type</label>
       <select id="ce-t">${Object.entries(TYPES).map(([k, l]) => `<option value="${k}" ${c.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <label for="ce-s">Source / thème (facultatif)</label>
       <input type="text" id="ce-s" value="${esc(c.source)}" placeholder="Ex : Ch. 2 · L'eau">
-      <p class="small muted">💡 Une bonne carte = <b>une seule idée</b>, une question précise, une réponse courte. Préfère « Pourquoi… ? » et « Comment… ? » aux définitions par cœur.</p>
+      <p class="small muted">💡 Une bonne carte = <b>une seule idée</b>, une question précise, une réponse courte. Préférez « Pourquoi… ? » et « Comment… ? » aux définitions par cœur.</p>
       <div class="actions">
         ${editing ? '<button class="btn danger" id="ce-del">Supprimer</button><button class="btn secondary" id="ce-reset">Réinitialiser</button><span class="spacer"></span>' : ''}
         <button class="btn secondary" id="ce-cancel">Annuler</button>
@@ -752,11 +752,11 @@
 
   async function enableNotifications() {
     if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-      toast("Ton navigateur ne gère pas les notifications. Sur iPhone : installe d'abord l'appli sur l'écran d'accueil.", null, null, 6000);
+      toast("Ce navigateur ne gère pas les notifications. Sur iPhone, installez d'abord l'application sur l'écran d'accueil.", null, null, 6000);
       return;
     }
     const perm = await Notification.requestPermission();
-    if (perm !== 'granted') { toast('Notifications refusées. Tu peux les réactiver dans les réglages du téléphone.', null, null, 5000); return viewSettings(); }
+    if (perm !== 'granted') { toast('Notifications refusées. Elles peuvent être réactivées dans les réglages du téléphone.', null, null, 5000); return viewSettings(); }
     const reg = await navigator.serviceWorker.ready;
     // 1) Push (fiable, heure précise) via GitHub Actions
     try {
@@ -794,7 +794,7 @@
     app.innerHTML = `
       <h2 class="section" style="margin-top:4px">🔔 Rappel quotidien à ${CFG.HEURE_RAPPEL || 20}h</h2>
       <div class="card stack">
-        ${!standalone ? `<div class="box attention small" style="margin:0"><span class="box-title">Installe d'abord l'appli</span>${isIOS ? "Sur iPhone, les notifications ne marchent que si l'appli est sur l'écran d'accueil : bouton Partager ⬆️ → « Sur l'écran d'accueil », puis ouvre l'appli depuis son icône." : "Menu du navigateur ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »), puis ouvre l'appli depuis son icône."}</div>` : ''}
+        ${!standalone ? `<div class="box attention small" style="margin:0"><span class="box-title">Installer d'abord l'application</span>${isIOS ? "Sur iPhone, les notifications ne marchent que si l'appli est sur l'écran d'accueil : bouton Partager ⬆️ → « Sur l'écran d'accueil », puis ouvrir l'application depuis son icône." : "Menu du navigateur ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »), puis ouvrir l'application depuis son icône."}</div>` : ''}
         <div>État : <b>${perm === 'granted' ? '✅ autorisées' : perm === 'denied' ? '⛔ bloquées (à réactiver dans les réglages du téléphone)' : perm === 'unsupported' ? 'non disponibles sur ce navigateur' : 'pas encore activées'}</b>
         ${S.pushSubscription ? ' · abonnement push ✅' : ''}</div>
         <div class="row">
@@ -803,16 +803,16 @@
         </div>
         ${subJson ? `
           <details ${localStorage.getItem('biomicro.subCopied') ? '' : 'open'}>
-            <summary><b>Dernière étape (une seule fois) : relier ton téléphone au rappel de 20h</b></summary>
+            <summary><b>Dernière étape (une seule fois) : relier le téléphone au rappel de 20h</b></summary>
             <ol class="steps small" style="margin-top:8px">
-              <li>Copie le code ci-dessous.</li>
-              <li>Sur GitHub, dans ton dépôt : <b>Settings → Secrets and variables → Actions → New repository secret</b>.</li>
-              <li>Nom : <code>PUSH_SUBSCRIPTION</code>, valeur : colle le code. Enregistre.</li>
+              <li>Copier le code ci-dessous.</li>
+              <li>Sur GitHub, dans le dépôt : <b>Settings → Secrets and variables → Actions → New repository secret</b>.</li>
+              <li>Nom : <code>PUSH_SUBSCRIPTION</code>, valeur : le code copié. Enregistrer.</li>
               <li>Onglet <b>Actions</b> → « Rappel de révision » → <b>Run workflow</b> avec l'option test, pour vérifier tout de suite.</li>
             </ol>
             <code class="copy" id="sub-json">${esc(subJson)}</code>
             <button class="btn secondary small" id="st-copy" style="margin-top:8px">📋 Copier</button>
-            <p class="small muted">Ce code identifie ton téléphone auprès du service de notifications. Garde-le privé (il va dans un « Secret », jamais dans les fichiers du site).</p>
+            <p class="small muted">Ce code identifie le téléphone auprès du service de notifications. Il doit rester privé (il va dans un « Secret », jamais dans les fichiers du site).</p>
           </details>` : ''}
       </div>
 
@@ -825,7 +825,7 @@
 
       <h2 class="section">💾 Sauvegarde</h2>
       <div class="card stack">
-        <p class="small" style="margin:0">Tes cartes et ta progression sont stockées <b>uniquement sur cet appareil</b>. Exporte régulièrement une sauvegarde (et pour passer d'un appareil à l'autre).</p>
+        <p class="small" style="margin:0">Vos cartes et votre progression sont stockées <b>uniquement sur cet appareil</b>. Exportez régulièrement une sauvegarde (elle sert aussi à passer d'un appareil à l'autre).</p>
         <div class="row">
           <button class="btn secondary" id="st-export">⬇️ Exporter</button>
           <button class="btn secondary" id="st-import">⬆️ Importer</button>
@@ -844,7 +844,7 @@
     if ($('#st-test')) $('#st-test').onclick = testNotification;
     if ($('#st-copy')) $('#st-copy').onclick = async () => {
       try { await navigator.clipboard.writeText(subJson); toast('Copié ✅'); }
-      catch (e) { const r = document.createRange(); r.selectNodeContents($('#sub-json')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Sélectionné : copie-le manuellement'); }
+      catch (e) { const r = document.createRange(); r.selectNodeContents($('#sub-json')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Sélectionné : copiez-le manuellement'); }
       localStorage.setItem('biomicro.subCopied', '1');
     };
     $('#st-new').onchange = (e) => { S.settings.newPerDay = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0)); save(); toast('Enregistré'); };
@@ -859,12 +859,12 @@
       try {
         const data = JSON.parse(await f.text());
         if (!data.cards) throw new Error('format');
-        if (!confirm('Remplacer toutes tes données actuelles par cette sauvegarde ?')) return;
+        if (!confirm('Remplacer toutes vos données actuelles par cette sauvegarde ?')) return;
         S = Object.assign(defaultState(), data); save(); toast('Sauvegarde importée ✅'); viewSettings();
       } catch (err) { toast("Fichier invalide"); }
     };
     $('#st-reset').onclick = () => {
-      if (confirm('Effacer TOUTES tes cartes, réponses et ta progression ? Action irréversible.') && confirm('Vraiment sûr ?')) {
+      if (confirm('Effacer TOUTES vos cartes, réponses et votre progression ? Action irréversible.') && confirm('Confirmer la suppression définitive ?')) {
         S = defaultState(); save(); toast('Tout a été effacé'); viewSettings();
       }
     };
@@ -892,7 +892,7 @@
       if (reg) reg.update().catch(() => {});
       // On redemande chaque fichier : le service worker compare avec sa copie et nous prévient s'il y a du nouveau.
       await Promise.all(WATCHED.map((u) => fetch(u, { cache: 'no-cache', headers: { 'X-Update-Check': '1' } }).catch(() => {})));
-      if (manual) setTimeout(() => { if (!pendingReload) toast('Tu as la dernière version ✅'); }, 800);
+      if (manual) setTimeout(() => { if (!pendingReload) toast('Vous disposez de la dernière version ✅'); }, 800);
     } catch (e) {}
   }
 
@@ -921,6 +921,6 @@
   // Petit rappel dans l'appli si on l'ouvre après 20h sans avoir révisé
   const h = new Date().getHours();
   if (h >= (CFG.HEURE_RAPPEL || 20) && totalDueCount() > 0 && !S.reviewLog[dayStr()] && !location.hash.includes('revision')) {
-    setTimeout(() => toast(`🧠 ${totalDueCount()} cartes t'attendent aujourd'hui`, 'Réviser', () => { location.hash = '#/revision/session'; }), 1200);
+    setTimeout(() => toast(`🧠 ${totalDueCount()} cartes à réviser aujourd'hui`, 'Réviser', () => { location.hash = '#/revision/session'; }), 1200);
   }
 })();

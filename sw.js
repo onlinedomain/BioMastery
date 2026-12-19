@@ -5,13 +5,13 @@
  *    au serveur la dernière version (en contournant le cache HTTP de GitHub Pages).
  *    Le cache ne sert que si on est hors ligne ou si le réseau est trop lent.
  * 2. Quand un fichier téléchargé est différent de celui en cache, on prévient la page
- *    qui se recharge toute seule au bon moment (jamais pendant que tu écris une réponse).
+ *    qui se recharge toute seule au bon moment (jamais pendant la rédaction d'une réponse).
  * 3. skipWaiting + clients.claim : si ce fichier sw.js change lui-même, la nouvelle
  *    version prend le contrôle immédiatement.
  *
- * => Tu modifies index.html (ou n'importe quel fichier), tu pousses sur GitHub,
- *    et le téléphone récupère la nouvelle version à la prochaine ouverture.
- *    Tu n'as normalement JAMAIS besoin de toucher à CACHE_NAME.
+ * => Après modification d'un fichier et envoi sur GitHub, le téléphone récupère
+ *    la nouvelle version à la prochaine ouverture.
+ *    Il n'est normalement JAMAIS nécessaire de modifier CACHE_NAME.
  */
 
 const CACHE_NAME = 'biomicro-v1';
@@ -149,12 +149,12 @@ function todayStr(d = new Date()) {
 
 async function buildReminder(fallback) {
   const s = await readStats();
-  let body = (fallback && fallback.body) || "C'est l'heure de ta révision quotidienne 🧠";
+  let body = (fallback && fallback.body) || "C'est l'heure de la révision quotidienne 🧠";
   if (s) {
     if (s.lastReviewDate === todayStr() && s.dueCount === 0) {
-      body = "Révision du jour déjà faite, bravo ! Tu peux lire un nouveau chapitre 📚";
+      body = "Révision du jour terminée. Pourquoi ne pas lire un nouveau chapitre ? 📚";
     } else if (s.dueCount > 0) {
-      body = `${s.dueCount} carte${s.dueCount > 1 ? 's' : ''} t'attend${s.dueCount > 1 ? 'ent' : ''} aujourd'hui. Quelques minutes suffisent !`;
+      body = `${s.dueCount} carte${s.dueCount > 1 ? 's' : ''} à réviser aujourd'hui. Quelques minutes suffisent.`;
     }
     if (s.streak > 1) body += ` 🔥 Série : ${s.streak} jours`;
   }

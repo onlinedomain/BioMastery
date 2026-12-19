@@ -12,7 +12,7 @@ window.MOLECULES.push(
   chapitres: ['c13', 'c14'],
   contenu: `
 <h3>L'adénosine, le compteur de fatigue</h3>
-<p>Quand tes neurones travaillent, ils consomment de l'<strong>ATP</strong> (chapitre 8). Un des produits de cette consommation est l'<strong>adénosine</strong>, qui s'accumule dans le cerveau au fil de la journée. En se fixant sur ses récepteurs, elle freine l'activité des neurones et crée la <strong>pression de sommeil</strong> : plus tu es éveillé depuis longtemps, plus tu as d'adénosine, plus tu as sommeil. Pendant le sommeil, elle est éliminée.</p>
+<p>Lorsque les neurones travaillent, ils consomment de l'<strong>ATP</strong> (chapitre 8). Un des produits de cette consommation est l'<strong>adénosine</strong>, qui s'accumule dans le cerveau au fil de la journée. En se fixant sur ses récepteurs, elle freine l'activité des neurones et crée la <strong>pression de sommeil</strong> : plus l'éveil se prolonge, plus l'adénosine s'accumule et plus le besoin de sommeil augmente. Pendant le sommeil, elle est éliminée.</p>
 
 <h3>Comment agit la caféine ?</h3>
 <p>La caféine a une forme proche de l'adénosine. Elle se fixe sur ses récepteurs <strong>sans les activer</strong> : c'est un <strong>antagoniste</strong> (chapitre 13). L'adénosine ne peut plus faire son travail de frein : les neurones restent plus actifs. La caféine ne donne donc pas d'énergie : elle <strong>masque</strong> la fatigue. Elle augmente aussi indirectement la libération de dopamine et de noradrénaline (vigilance, humeur).</p>
@@ -159,7 +159,7 @@ window.MOLECULES.push(
   ],
   exercices: [
     { niveau: 'approfondir',
-      question: "<p>On dit que l'alcool « aide à dormir ». En utilisant ses effets sur le GABA et le phénomène de rebond, explique pourquoi c'est vrai au début de la nuit, mais faux pour la nuit entière.</p>",
+      question: "<p>On dit que l'alcool « aide à dormir ». En utilisant ses effets sur le GABA et le phénomène de rebond, expliquer pourquoi c'est vrai au début de la nuit, mais faux pour la nuit entière.</p>",
       reponse: "<ul><li><b>Début de nuit</b> : en renforçant le GABA (frein) et en bloquant le glutamate (accélérateur), l'alcool a un effet sédatif. On s'endort plus vite.</li><li><b>Deuxième partie de nuit</b> : l'alcool est éliminé. Le cerveau, qui avait compensé en diminuant ses freins et en renforçant ses accélérateurs, se retrouve en <b>rebond d'excitation</b> : réveils fréquents, sommeil léger, cauchemars.</li><li>L'alcool réduit aussi le <b>sommeil paradoxal</b> (important pour la mémoire et les émotions), relâche les muscles de la gorge (ronflements, apnées), et fait uriner.</li><li>Résultat : on dort plus vite, mais moins bien. Et avec une consommation régulière, la tolérance réduit même l'effet d'endormissement.</li></ul>" }
   ]
 },
@@ -229,7 +229,7 @@ window.MOLECULES.push(
   ],
   exercices: [
     { niveau: 'comprendre',
-      question: "<p>La même quantité de théobromine (par kilo) est inoffensive pour un humain et dangereuse pour un chien. Qu'est-ce que cela t'apprend sur la notion de « dose toxique » ?</p>",
+      question: "<p>La même quantité de théobromine (par kilo) est inoffensive pour un humain et dangereuse pour un chien. Que nous apprend ce constat sur la notion de « dose toxique » ?</p>",
       reponse: "<ul><li>La toxicité dépend de la <b>concentration</b> qui s'accumule dans le corps, et cette concentration dépend de l'équilibre entre l'apport et l'<b>élimination</b>.</li><li>Le chien élimine la théobromine beaucoup plus lentement (enzymes du foie moins efficaces) : pour une même dose, la concentration reste élevée beaucoup plus longtemps, et s'accumule si on en redonne.</li><li>Une dose « toxique » n'est donc pas une propriété de la molécule seule : elle dépend aussi de l'espèce, du poids, de l'âge, des gènes (comme pour la codéine chez l'humain), de l'état du foie et des reins. C'est le célèbre principe : « C'est la dose qui fait le poison ».</li></ul>" }
   ]
 },
@@ -244,7 +244,7 @@ window.MOLECULES.push(
   contenu: `
 <h3>L'émail, un minéral attaqué par les acides</h3>
 <p>L'émail des dents est le tissu le plus dur du corps. Il est fait à 96 % de cristaux d'<strong>hydroxyapatite</strong>, un minéral de calcium et de phosphate. Problème : ce minéral se dissout en milieu <strong>acide</strong>, en dessous d'un pH d'environ 5,5.</p>
-<p>Les bactéries de la plaque dentaire (surtout <em>Streptococcus mutans</em>) se nourrissent des sucres que tu manges et les <strong>fermentent</strong> en acide lactique (chapitre 8). Après chaque prise sucrée, le pH à la surface des dents chute pendant 20 à 30 minutes : l'émail perd des minéraux (<strong>déminéralisation</strong>). Entre les repas, la salive neutralise l'acide (bicarbonate, chapitre 2) et apporte du calcium et du phosphate qui reconstruisent l'émail (<strong>reminéralisation</strong>). La carie, c'est quand la balance penche trop longtemps du côté de la perte.</p>
+<p>Les bactéries de la plaque dentaire (surtout <em>Streptococcus mutans</em>) se nourrissent des sucres consommés et les <strong>fermentent</strong> en acide lactique (chapitre 8). Après chaque prise sucrée, le pH à la surface des dents chute pendant 20 à 30 minutes : l'émail perd des minéraux (<strong>déminéralisation</strong>). Entre les repas, la salive neutralise l'acide (bicarbonate, chapitre 2) et apporte du calcium et du phosphate qui reconstruisent l'émail (<strong>reminéralisation</strong>). La carie, c'est quand la balance penche trop longtemps du côté de la perte.</p>
 
 <h3>Comment agit le fluor ?</h3>
 <ul>
@@ -389,7 +389,7 @@ window.MOLECULES.push(
   ],
   exercices: [
     { niveau: 'approfondir',
-      question: "<p>Le CIRC classe une substance selon la <b>force des preuves</b> qu'elle peut causer un cancer, alors que le JECFA évalue une <b>dose</b> sans risque. Explique pourquoi l'aspartame a pu être classé « peut-être cancérogène » tout en gardant la même dose journalière admissible. Que retiens-tu pour lire ce genre de titres dans la presse ?</p>",
+      question: "<p>Le CIRC classe une substance selon la <b>force des preuves</b> qu'elle peut causer un cancer, alors que le JECFA évalue une <b>dose</b> sans risque. Expliquer pourquoi l'aspartame a pu être classé « peut-être cancérogène » tout en gardant la même dose journalière admissible. Quelle leçon en tirer pour lire ce genre de titres dans la presse ?</p>",
       reponse: "<ul><li>Le classement du CIRC répond à la question : « Cette substance <b>peut-elle</b>, dans certaines conditions, causer un cancer ? » Le groupe 2B signifie : preuves limitées. Il ne dit rien sur la dose ou sur l'importance du risque.</li><li>Le JECFA répond à une autre question : « <b>À quelle dose</b> une consommation quotidienne toute la vie est-elle sans risque appréciable ? » Il a jugé que les nouvelles données ne justifiaient pas de changer cette dose.</li><li>Les deux sont compatibles : une substance peut avoir un danger théorique faiblement prouvé, et être sans risque notable aux doses habituelles.</li><li>Pour lire la presse : distinguer <b>danger</b> (ce que la substance peut faire) et <b>risque</b> (la probabilité que ça arrive, compte tenu de l'exposition réelle). Et regarder la force des preuves, pas seulement le titre.</li></ul>" }
   ]
 },
@@ -421,7 +421,7 @@ window.MOLECULES.push(
   ],
   exercices: [
     { niveau: 'appliquer',
-      question: "<p>Pourquoi un bouillon de légumes seul paraît-il « plat », alors qu'en ajoutant un morceau de parmesan, des champignons séchés ou un peu de viande, il devient beaucoup plus savoureux ? Utilise la notion de synergie.</p>",
+      question: "<p>Pourquoi un bouillon de légumes seul paraît-il « plat », alors qu'en ajoutant un morceau de parmesan, des champignons séchés ou un peu de viande, il devient beaucoup plus savoureux ? Utiliser la notion de synergie.</p>",
       reponse: "<ul><li>Un bouillon de légumes contient peu de glutamate libre (sauf avec de la tomate ou des champignons) et peu de nucléotides : le récepteur umami est faiblement activé.</li><li>Le <b>parmesan</b> apporte beaucoup de glutamate libre (libéré pendant l'affinage).</li><li>Les <b>champignons séchés</b> apportent du guanylate, la <b>viande</b> de l'inosinate : ces nucléotides se fixent sur une autre partie du récepteur et le stabilisent dans sa forme active.</li><li>Glutamate + nucléotide : l'effet est bien plus que l'addition des deux, c'est une <b>synergie</b>. C'est la base de nombreux fonds de cuisine traditionnels.</li></ul>" }
   ]
 },
@@ -429,7 +429,7 @@ window.MOLECULES.push(
 {
   id: 'melatonine', nom: 'Mélatonine', emoji: '🌙', categorie: 'quotidien',
   classe: 'Hormone de l\'obscurité (chronobiotique)',
-  enBref: "Le signal « c'est la nuit » de ton horloge interne. Elle règle l'heure du sommeil, plus qu'elle ne fait dormir.",
+  enBref: "Le signal « c'est la nuit » de l'horloge interne. Elle règle l'heure du sommeil, plus qu'elle ne fait dormir.",
   formule: 'C₁₃H₁₆N₂O₂', cible: 'Récepteurs MT1 et MT2 (des RCPG)',
   produits: ['Compléments alimentaires (en France, doses < 2 mg)', 'Médicament sur ordonnance (Circadin 2 mg à libération prolongée)', 'Produite naturellement par la glande pinéale'],
   chapitres: ['c13', 'c14'],
@@ -467,7 +467,7 @@ window.MOLECULES.push(
   ],
   exercices: [
     { niveau: 'appliquer',
-      question: "<p>Une personne regarde son téléphone au lit jusqu'à 1 h du matin, puis prend de la mélatonine pour s'endormir. Pourquoi cette stratégie est-elle peu efficace ? Que lui conseillerais-tu à la place, en t'appuyant sur le fonctionnement de l'horloge ?</p>",
+      question: "<p>Une personne regarde son téléphone au lit jusqu'à 1 h du matin, puis prend de la mélatonine pour s'endormir. Pourquoi cette stratégie est-elle peu efficace ? Que lui conseiller à la place, en s'appuyant sur le fonctionnement de l'horloge ?</p>",
       reponse: "<ul><li>La lumière de l'écran (riche en bleu) active les cellules à mélanopsine : l'horloge reçoit le message « c'est le jour ». La production naturelle de mélatonine est <b>retardée et réduite</b>, et l'horloge est décalée plus tard.</li><li>Le contenu stimulant (messages, vidéos) maintient aussi l'éveil.</li><li>La mélatonine prise au moment du coucher arrive trop tard pour recaler l'horloge, et son effet somnifère direct est faible.</li><li>Mieux : réduire les écrans et la lumière forte 1 à 2 heures avant de dormir ; s'exposer à une lumière vive le matin (qui avance l'horloge) ; garder des horaires réguliers. Si besoin, une faible dose de mélatonine prise quelques heures avant l'heure de coucher souhaitée (sur conseil) aide plus qu'une forte dose au coucher.</li></ul>" }
   ]
 },
@@ -503,7 +503,7 @@ window.MOLECULES.push(
   ],
   exercices: [
     { niveau: 'comprendre',
-      question: "<p>Un sérum affirme contenir « 3 tailles d'acide hyaluronique pour hydrater toutes les couches de la peau ». Que penses-tu de cette promesse ?</p>",
+      question: "<p>Un sérum affirme contenir « 3 tailles d'acide hyaluronique pour hydrater toutes les couches de la peau ». Que penser de cette promesse ?</p>",
       reponse: "<ul><li>L'idée de combiner plusieurs tailles a une logique : le haut poids forme un film à la surface qui retient l'eau ; le bas poids pénètre un peu dans les couches supérieures de l'épiderme.</li><li>Mais « toutes les couches de la peau » est exagéré : aucune de ces formes n'atteint le <b>derme</b> en quantité significative à travers une peau saine, à cause de la barrière cornée.</li><li>L'effet est réel mais <b>superficiel et temporaire</b> : peau plus hydratée et plus lisse tant que le produit est là.</li><li>Pour le derme, il faut soit l'injection, soit des actifs qui stimulent les cellules du derme (rétinoïdes), et surtout la protection solaire.</li></ul>" }
   ]
 },

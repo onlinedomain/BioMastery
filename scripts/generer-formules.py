@@ -2,7 +2,7 @@
 """Génère data/schemas-molecules.js : les formules chimiques (SVG) dessinées par RDKit.
 
 Usage :  pip install rdkit  puis  python3 scripts/generer-formules.py
-Pour ajouter une formule : ajoute une entrée dans FIGURES ci-dessous et relance le script.
+Pour ajouter une formule : ajouter une entrée dans FIGURES ci-dessous et relancer le script.
 """
 import json, re, os
 from rdkit import Chem
@@ -41,7 +41,7 @@ FIGURES = {
               M('Cn1cnc2c1c(=O)n(C)c(=O)n2C', 'Caféine (simplifiée)')], cols=3),
     'oses': dict(
         titre='Les sucres simples',
-        legende="Le glucose et le fructose ont la même formule brute (C₆H₁₂O₆) mais une forme différente. Le saccharose (sucre de table) est un glucose relié à un fructose : la liaison (en jaune) se casse par hydrolyse lors de la digestion. Remarque tous les groupes –OH (en rouge) : ce sont eux qui rendent les sucres solubles dans l'eau.",
+        legende="Le glucose et le fructose ont la même formule brute (C₆H₁₂O₆) mais une forme différente. Le saccharose (sucre de table) est un glucose relié à un fructose : la liaison (en jaune) se casse par hydrolyse lors de la digestion. On remarque tous les groupes –OH (en rouge) : ce sont eux qui rendent les sucres solubles dans l'eau.",
         mols=[M('OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O', 'Glucose'),
               M('OC[C@H]1O[C@@](O)(CO)[C@@H](O)[C@@H]1O', 'Fructose'),
               M('OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O', 'Saccharose = glucose + fructose',
@@ -84,7 +84,7 @@ FIGURES = {
                 [('OP(=O)(O)OP(=O)(O)O', BLEU), ('P(=O)(O)O[P](=O)(O)[OH]', ROSE)])], cols=1, w=520, hh=240),
     'carvone': dict(
         titre='Deux molécules « miroir » : la carvone',
-        legende="Mêmes atomes, mêmes liaisons, mais disposés comme une main gauche et une main droite (regarde le trait en coin au niveau du carbone en jaune). L'une sent la menthe verte, l'autre le carvi : tes récepteurs olfactifs font la différence.",
+        legende="Mêmes atomes, mêmes liaisons, mais disposés comme une main gauche et une main droite (voir le trait en coin au niveau du carbone en jaune). L'une sent la menthe verte, l'autre le carvi : nos récepteurs olfactifs font la différence.",
         mols='carvone', cols=2),
     'retinal': dict(
         titre="Le rétinal : un photon change sa forme",
