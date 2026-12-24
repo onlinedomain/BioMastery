@@ -330,3 +330,34 @@ code.copy { display: block; white-space: pre-wrap; word-break: break-all; backgr
 .content .recap dl { margin: 0 0 6px; }
 .content .recap dt { font-weight: 700; margin-top: 8px; }
 .content .recap dd { margin: 2px 0 0 0; padding-left: 12px; border-left: 2px solid var(--primary); }
+
+/* ---------- Vocabulaire ---------- */
+.gloss {
+  font: inherit; color: inherit; line-height: inherit; letter-spacing: inherit;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); border: 0; border-bottom: 1.5px dotted var(--accent);
+  border-radius: 4px 4px 0 0; padding: 0 2px; margin: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; display: inline; text-align: inherit;
+}
+.gloss:hover, .gloss:focus-visible { background: color-mix(in srgb, var(--accent) 28%, transparent); outline: none; }
+.content strong .gloss, .content b .gloss { font-weight: inherit; }
+.gloss-chip {
+  font: inherit; font-size: .85rem; color: var(--text); background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px;
+  padding: 4px 10px; cursor: pointer;
+}
+.lexique summary { cursor: pointer; list-style: none; }
+.lexique summary::-webkit-details-marker { display: none; }
+.lexique summary::after { content: '›'; float: right; color: var(--muted); transition: transform .2s; }
+.lexique[open] summary::after { transform: rotate(90deg); }
+.gloss-modal { max-height: 85vh; overflow-y: auto; }
+.gloss-modal .kicker { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.gloss-def { font-size: 1rem; }
+.gloss-def p:first-child { margin-top: 6px; }
+.gloss-row {
+  display: block; width: 100%; text-align: left; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; margin: 0 0 8px; cursor: pointer;
+}
+.gloss-row b { display: block; }
+.gloss-row span { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.gl-lettre { margin: 16px 0 8px; }

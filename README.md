@@ -4,6 +4,7 @@ Application web installable (PWA) pour apprendre la biologie de l'atome au corps
 
 - **23 chapitres** en 6 parties, rédigés pour des débutants, avec objectifs, explications détaillées, exemples concrets et récapitulatif final ;
 - **26 fiches** Médicaments & molécules du quotidien (mécanisme, produits, effets secondaires expliqués) ;
+- un **vocabulaire interactif** : les termes techniques sont surlignés dans chaque leçon ; un toucher ouvre une définition détaillée, avec liens vers Wikipédia et une recherche Internet, et un **glossaire** complet consultable depuis l'accueil ;
 - **96 schémas illustrés** (formules de molécules, mécanismes, organes), agrandissables d'un toucher ;
 - des **exercices de réflexion** à réponse libre (réponses enregistrées, indices, éléments de réponse, auto-évaluation) ;
 - des **cartes de révision espacée** (type Anki) : notions clés à ajouter en un clic, cartes personnelles, sessions quotidiennes ;
@@ -87,6 +88,16 @@ Chaque chapitre est un objet dans `data/partieX.js` :
 ```
 
 Structure d'une leçon : un bloc `<div class="objectifs">` au début, des explications intégrées au texte, puis `<section class="recap">` (idées essentielles et vocabulaire) à la fin. Encadrés disponibles, à utiliser avec parcimonie : `<div class="box vie">`, `box analogie`, `box retenir`, `box attention`, et `<div class="schema">` pour les schémas en texte. Le site est rédigé dans un registre soutenu, sans tutoiement. Lien vers une fiche molécule : `<a data-mol="cafeine">caféine</a>`.
+
+### Le vocabulaire
+
+Les définitions sont dans `data/glossaire-1.js`, `glossaire-2.js` et `glossaire-3.js` :
+
+```js
+g('identifiant', 'Terme affiché', ['forme reconnue', 'autre forme'], "<p>Définition…</p>", 'Titre Wikipédia', { cs: true, ctx: ['c14'] });
+```
+
+Les pluriels réguliers sont reconnus automatiquement. Chaque terme est surligné à sa première apparition dans une page. Options : `cs` respecte la casse (sigles), `ctx` limite le surlignage à certains chapitres pour les mots ambigus.
 
 ### Les schémas
 

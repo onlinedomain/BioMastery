@@ -260,6 +260,7 @@
     if (a === 'revision' && b === 'cartes') return viewCardList();
     if (a === 'revision') return viewRevision();
     if (a === 'reglages') return viewSettings();
+    if (a === 'glossaire') return viewGlossaire();
     viewHome();
   }
   window.addEventListener('hashchange', route);
@@ -294,6 +295,7 @@
       }
       html += '</div>';
     }
+    html += `<a class="chap-link" href="#/glossaire"><span class="num">📖</span><span class="t"><b>Glossaire</b><span>${GLOSS.length} termes techniques expliqués en détail</span></span><span class="arrow">›</span></a>`;
     html += `<a class="chap-link" href="#/molecules"><span class="num">💊</span><span class="t"><b>Médicaments & molécules du quotidien</b><span>${MOLECULES.length} fiches : comment ça marche à l'échelle moléculaire</span></span><span class="arrow">›</span></a>`;
     app.innerHTML = html;
   }
@@ -436,6 +438,165 @@
     $('.modal-backdrop', root).onclick = (e) => { if (e.target.classList.contains('modal-backdrop')) close(); };
   }
 
+  /* ======================= Vocabulaire (glossaire) ======================= */
+  // Les termes techniques sont surlignés dans le texte ; un toucher ouvre une définition détaillée.
+  const GLOSS = (window.GLOSSAIRE || []).slice().sort((a, b) => a.t.localeCompare(b.t, 'fr'));
+  const GLOSS_BY_ID = {};
+  GLOSS.forEach((g) => { GLOSS_BY_ID[g.id] = g; });
+  const PETITS = new Set(['de', 'du', 'des', 'à', 'la', 'le', 'les', 'en', "d'", 'et', 'par', 'au', 'aux']);
+  function pluriels(f) {
+    const pl = (x) => {
+      if (/[sxz]$/i.test(x) || PETITS.has(x.toLowerCase()) || /[⁺⁻₀-₉]$/.test(x) || (x.length > 1 && x === x.toUpperCase())) return x;
+      if (/al$/.test(x)) return x.slice(0, -2) + 'aux';
+      if (/eau$/.test(x)) return x + 'x';
+      return x + 's';
+    };
+    const w = f.split(' ');
+    return [f, [pl(w[0])].concat(w.slice(1)).join(' '), w.map(pl).join(' ')];
+  }
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let glossRe = null, glossCsRe = null;
+  const formToId = {}, formCsToId = {};
+  function buildGlossRe() {
+    const ci = [], cs = [];
+    GLOSS.forEach((g) => (g.f || [g.t]).forEach((f) => {
+      const forms = g.cs ? [f] : pluriels(f);
+      forms.forEach((x) => {
+        if (g.cs) { formCsToId[x] = g.id; cs.push(x); }
+        else { formToId[x.toLowerCase()] = g.id; ci.push(x.toLowerCase()); }
+      });
+    }));
+    const mk = (arr, fl) => arr.length ? new RegExp('(?<![\\p{L}\\p{N}_-])(' + [...new Set(arr)].sort((a, b) => b.length - a.length).map(escRe).join('|').replace(/'/g, "['’]") + ')(?![\\p{L}\\p{N}_])', fl) : null;
+    glossRe = mk(ci, 'giu'); glossCsRe = mk(cs, 'gu');
+  }
+  function findTerms(text) {
+    if (!glossRe) buildGlossRe();
+    const hits = [];
+    for (const [re, csmode] of [[glossRe, false], [glossCsRe, true]]) {
+      if (!re) continue;
+      re.lastIndex = 0; let m;
+      while ((m = re.exec(text))) {
+        const key = csmode ? m[1] : m[1].toLowerCase().replace(/’/g, "'");
+        const id = csmode ? formCsToId[key] : formToId[key];
+        if (id) hits.push({ i: m.index, n: m[1].length, id });
+      }
+    }
+    hits.sort((a, b) => a.i - b.i || b.n - a.n);
+    const out = []; let end = -1;
+    hits.forEach((h) => { if (h.i >= end) { out.push(h); end = h.i + h.n; } });
+    return out;
+  }
+  const GLOSS_SKIP = 'a, button, h1, h2, h3, h4, figure, .schema, dt, .box-title, code, th, .gloss, .objectifs, svg, textarea';
+  // Surligne la première occurrence de chaque terme dans le texte (une seule fois par page).
+  // ctx : identifiant de la page (ex. 'c14') ; certains termes ambigus ne sont surlignés que dans leurs chapitres (option ctx).
+  function surlignerVocabulaire(root, exclure, ctx) {
+    if (!root || !GLOSS.length) return [];
+    const trouves = new Set();
+    let vus = new Set();
+    const traiterBloc = (bloc) => {
+      const walker = document.createTreeWalker(bloc, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (n.parentElement && n.parentElement.closest(GLOSS_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      });
+      const nodes = []; let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach((node) => {
+        const text = node.nodeValue;
+        const hits = findTerms(text).filter((h) => h.id !== exclure && !vus.has(h.id) && (!GLOSS_BY_ID[h.id].ctx || GLOSS_BY_ID[h.id].ctx.includes(ctx)));
+        if (!hits.length) return;
+        const frag = document.createDocumentFragment(); let pos = 0;
+        hits.forEach((h) => {
+          if (vus.has(h.id)) return;
+          vus.add(h.id); trouves.add(h.id);
+          frag.appendChild(document.createTextNode(text.slice(pos, h.i)));
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'gloss'; b.dataset.g = h.id;
+          b.textContent = text.slice(h.i, h.i + h.n);
+          frag.appendChild(b); pos = h.i + h.n;
+        });
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    };
+    Array.from(root.children).forEach((child) => {
+      if (child.matches('.objectifs, figure')) return;
+      traiterBloc(child);
+    });
+    return GLOSS.filter((g) => trouves.has(g.id)).map((g) => g.id);
+  }
+  function lexiqueHtml(ids) {
+    if (!ids.length) return '';
+    return `<details class="card lexique"><summary><b>📖 Lexique du chapitre</b> <span class="muted small">(${ids.length} termes)</span></summary>
+      <p class="small muted" style="margin:8px 0">Les mots surlignés dans le texte ouvrent leur définition. Ils sont tous rassemblés ici.</p>
+      <div class="tags">${ids.map((id) => `<button type="button" class="gloss-chip" data-g="${id}">${esc(GLOSS_BY_ID[id].t)}</button>`).join('')}</div></details>`;
+  }
+  let glossPile = [];
+  function ouvrirDefinition(id, depuisDefinition) {
+    const g = GLOSS_BY_ID[id]; if (!g) return;
+    if (!depuisDefinition) glossPile = [];
+    glossPile.push(id);
+    const root = $('#modal-root');
+    const wiki = 'https://fr.wikipedia.org/w/index.php?title=Sp%C3%A9cial:Recherche&go=Go&search=' + encodeURIComponent(g.w || g.t);
+    const web = 'https://www.google.com/search?q=' + encodeURIComponent((g.w || g.t) + ' biologie définition');
+    const sid = 'g-' + g.id;
+    root.innerHTML = `<div class="modal-backdrop"><div class="modal gloss-modal" role="dialog" aria-modal="true" aria-labelledby="gl-t">
+      <div class="row" style="margin-bottom:6px">
+        ${glossPile.length > 1 ? '<button class="icon-btn" id="gl-back" aria-label="Définition précédente">←</button>' : ''}
+        <div style="flex:1"><div class="kicker">Vocabulaire</div><h3 id="gl-t" style="margin:0">${esc(g.t)}</h3></div>
+        <button class="icon-btn" id="gl-close" aria-label="Fermer">✕</button></div>
+      <div class="gloss-def content"><div>${g.d}</div></div>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn small" href="${wiki}" target="_blank" rel="noopener">📚 Wikipédia</a>
+        <a class="btn secondary small" href="${web}" target="_blank" rel="noopener">🔎 Rechercher sur Internet</a>
+        <button class="btn ghost small" id="gl-card" ${hasCard(sid) ? 'disabled' : ''}>${hasCard(sid) ? '✓ Dans le paquet' : '＋ Carte'}</button>
+      </div></div></div>`;
+    surlignerVocabulaire($('.gloss-def', root), g.id);
+    const close = () => { root.innerHTML = ''; glossPile = []; };
+    $('#gl-close').onclick = close;
+    $('.modal-backdrop', root).onclick = (e) => {
+      if (e.target.classList.contains('modal-backdrop')) return close();
+      const b = e.target.closest('.gloss'); if (b) ouvrirDefinition(b.dataset.g, true);
+    };
+    if ($('#gl-back')) $('#gl-back').onclick = (e) => { e.stopPropagation(); glossPile.pop(); const prev = glossPile.pop(); ouvrirDefinition(prev, true); };
+    $('#gl-card').onclick = (e) => {
+      e.stopPropagation();
+      if (addCard({ q: `${g.t} : de quoi s'agit-il et comment cela fonctionne-t-il ?`, r: stripHtml(g.d), type: 'concept', source: '📖 Vocabulaire', sourceId: sid })) {
+        e.target.textContent = '✓ Dans le paquet'; e.target.disabled = true; updateBadge();
+      }
+    };
+  }
+  function bindVocabulaire(root) {
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('.gloss, .gloss-chip');
+      if (!b || !root.contains(b) || b.closest('.modal')) return;
+      e.preventDefault(); e.stopPropagation();
+      ouvrirDefinition(b.dataset.g);
+    });
+  }
+  bindVocabulaire(document.getElementById('app'));
+
+  let glossQuery = '';
+  function viewGlossaire() {
+    setChrome('Glossaire', 'cours', '#/');
+    app.innerHTML = `<div class="chap-header"><h2>📖 Glossaire</h2><p>${GLOSS.length} termes techniques expliqués. Toucher un mot pour afficher sa définition.</p></div>
+      <input type="search" id="gl-q" placeholder="Rechercher un terme…" value="${esc(glossQuery)}" style="margin-bottom:10px">
+      <div id="gl-list"></div>`;
+    const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const draw = () => {
+      const q = norm(glossQuery.trim());
+      const items = !q ? GLOSS : GLOSS.filter((g) => norm(g.t).includes(q)).concat(GLOSS.filter((g) => !norm(g.t).includes(q) && norm(stripHtml(g.d)).includes(q)));
+      let h = '', lettre = '';
+      items.forEach((g, k) => {
+        const L = q ? (norm(g.t).includes(q) ? 'Termes' : 'Cités dans une définition') : norm(g.t)[0].toUpperCase();
+        if (L !== lettre) { lettre = L; h += `<h3 class="section gl-lettre">${L.length > 1 || /[A-Z]/.test(L) ? L : '#'}</h3>`; }
+        h += `<button type="button" class="gloss-row" data-g="${g.id}"><b>${esc(g.t)}</b><span>${esc(stripHtml(g.d).slice(0, 110))}…</span></button>`;
+      });
+      $('#gl-list').innerHTML = h || '<p class="empty">Aucun résultat.</p>';
+    };
+    draw();
+    $('#gl-q').oninput = (e) => { glossQuery = e.target.value; draw(); };
+    $('#gl-list').onclick = (e) => { const b = e.target.closest('.gloss-row'); if (b) ouvrirDefinition(b.dataset.g); };
+  }
+
   function viewChapter(id) {
     const c = CHAPITRES.find((x) => x.id === id);
     if (!c) return viewHome();
@@ -451,6 +612,7 @@
         <p>${esc(c.sousTitre)} · ⏱ ${esc(c.duree)}</p>
       </div>
       <article class="content">${c.contenu}</article>
+      <div id="lexique"></div>
       ${notionsHtml(c.cartes, c.id, label)}
       ${exercicesHtml(c.exercices, c.id)}
       <div class="card" style="margin-top:20px">
@@ -461,6 +623,7 @@
         ${next ? `<a class="next" href="#/chapitre/${next.id}"><small>Suivant →</small>${esc(next.titre)}</a>` : '<span style="flex:1"></span>'}
       </div>`;
     renderFigures(app);
+    $('#lexique').outerHTML = lexiqueHtml(surlignerVocabulaire($('.content', app), null, c.id));
     bindNotions(c.cartes || [], c.id, label);
     bindExercices(c.exercices || [], c.id, label);
     $('#btn-done').onclick = () => {
@@ -524,6 +687,7 @@
       ${notionsHtml(m.cartes, 'mol-' + m.id, label)}
       ${exercicesHtml(m.exercices, 'mol-' + m.id)}`;
     renderFigures(app);
+    surlignerVocabulaire($('article.content', app));
     bindNotions(m.cartes || [], 'mol-' + m.id, label, 'molecule');
     bindExercices(m.exercices || [], 'mol-' + m.id, label);
     $$('.content a[data-mol]').forEach((a) => a.href = '#/molecule/' + a.dataset.mol);
@@ -882,7 +1046,7 @@
     location.reload();
   }
 
-  const WATCHED = ['./', './index.html', './style.css', './app.js', './config.js', './data/parties.js', './data/partie1.js', './data/partie2.js', './data/partie3.js', './data/partie4.js', './data/partie5.js', './data/partie6.js', './data/molecules.js', './data/molecules-quotidien.js', './data/schemas-1.js', './data/schemas-2.js', './data/schemas-3.js', './data/schemas-molecules.js'];
+  const WATCHED = ['./', './index.html', './style.css', './app.js', './config.js', './data/parties.js', './data/partie1.js', './data/partie2.js', './data/partie3.js', './data/partie4.js', './data/partie5.js', './data/partie6.js', './data/molecules.js', './data/molecules-quotidien.js', './data/schemas-1.js', './data/schemas-2.js', './data/schemas-3.js', './data/schemas-molecules.js', './data/glossaire-1.js', './data/glossaire-2.js', './data/glossaire-3.js'];
   let lastCheck = 0;
   async function checkForUpdates(manual) {
     if (!navigator.onLine) { if (manual) toast('Hors ligne'); return; }
